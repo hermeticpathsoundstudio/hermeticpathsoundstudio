@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_quelle/
+
+Sitemap: https://www.hermeticpathsoundstudio.com/sitemap.xml

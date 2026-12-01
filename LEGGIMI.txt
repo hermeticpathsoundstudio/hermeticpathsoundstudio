@@ -1,0 +1,63 @@
+HERMETIC PATH SOUND STUDIO — SITO WEB / WEBSITE
+===============================================
+Dominio / Domain: www.hermeticpathsoundstudio.com
+(GitHub Pages; dominio impostato in Settings -> Pages / Domain in Settings -> Pages eingetragen)
+
+
+ITALIANO
+--------
+
+Struttura
+  index.html          porta automaticamente alla lingua giusta
+                      (?lang=de / ?lang=en / ?lang=it funziona ancora)
+  it/  de/  en/       6 pagine per lingua: Home, Chi siamo, Servizi, Speaker, Studio, Contatti
+  assets/             foglio di stile, script, caratteri Cormorant e Hanken Grotesk
+                      (ospitati qui, nessuna richiesta a Google)
+  img/                foto del team (daniel.jpg, aaron.jpg, verticali 4:5)
+  hps-logo-light.svg  logo per sfondo scuro (intestazione, home, footer), vettoriale
+  hps-logo.svg        logo originale (nero e rosso, per sfondo chiaro), vettoriale
+  hps-logo*.png       gli stessi loghi come immagine
+  studio-config.js    email e Partita IVA
+  speakers.js         elenco degli speaker
+  speakers/foto       foto degli speaker
+  speakers/audio      demo audio
+  sitemap.xml, robots.txt   per i motori di ricerca
+  favicon.*, apple-touch-icon.png, icon-*.png, site.webmanifest   icone (la H del logo)
+  _quelle/            sorgente (testi e stile); GitHub Pages non la pubblica
+
+Email e Partita IVA
+  Sono in studio-config.js (email: hermeticpathsoundstudio@gmail.com).
+  Compila anche la Partita IVA: appare automaticamente nel footer di tutte le pagine.
+
+Aggiungere uno speaker
+  a) Foto  -> speakers/foto/nome-cognome.jpg  (verticale 4:5, circa 800x1000 px)
+  b) Demo  -> speakers/audio/nome-cognome-spot.mp3  (MP3 128-192 kbps)
+  c) Apri speakers.js, copia il blocco di esempio, togli i "//" e compila.
+  Finché una lingua non ha speaker, il sito mostra "In arrivo".
+  Nomi file: solo minuscole, numeri e trattini.
+
+Cambiare le foto del team
+  Sostituisci img/daniel.jpg o img/aaron.jpg (verticale 4:5, es. 800x1000 px).
+
+Modificare i testi
+  Tutti i testi (IT, DE, EN) sono in _quelle/build.py; bio e credits nella sezione ABOUT,
+  l'aspetto in _quelle/src/site.css.
+  Poi, nella cartella _quelle:  python build.py
+  Il risultato è in _quelle/dist: copia il suo contenuto nella cartella principale.
+
+
+DEUTSCH
+-------
+
+E-Mail und Partita IVA
+  Stehen in studio-config.js (E-Mail ist eingetragen). Partita IVA noch ergänzen;
+  sie erscheint dann in der Fußzeile aller Seiten.
+
+Sprecher hinzufügen
+  Foto nach speakers/foto/, Demo nach speakers/audio/, dann den Beispielblock
+  in speakers.js kopieren, die "//" entfernen und ausfüllen.
+
+Texte ändern
+  Alle Texte stehen in _quelle/build.py (Bios und Credits im Abschnitt ABOUT),
+  das Aussehen in _quelle/src/site.css. Im Ordner _quelle:  python build.py
+  Danach den Inhalt von _quelle/dist in das Hauptverzeichnis kopieren.
