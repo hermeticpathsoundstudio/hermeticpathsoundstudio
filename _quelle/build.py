@@ -43,7 +43,7 @@ C["de"] = dict(
         home=("Hermetic Path Sound Studio – Audio-Postproduktion und Musik, Bozen",
               "Hermetic Path Sound Studio, Bozen. Audio-Postproduktion für Film, ADR, Sprecher auf Italienisch, Deutsch und Englisch, Musik, Sounddesign und Mischung."),
         services=("Leistungen – Hermetic Path Sound Studio, Bozen",
-                  "Film-Tonpostproduktion, ADR und Synchron, Sprecher, Hörbücher und Podcasts, Sounddesign, Broadcast-Mix nach EBU R128, Musik und Mix."),
+                  "Film-Tonpostproduktion, ADR, Sprecher, Hörbücher und Podcasts, Sounddesign, Broadcast-Mix nach EBU R128, Musik und Mix."),
         voices=("Sprecher – Hermetic Path Sound Studio, Bozen",
                 "Muttersprachliche Sprecher auf Italienisch, Deutsch und Englisch für Werbung, Imagefilme, Dokumentarfilme und TV. Aufnahme und Regie im Studio in Bozen."),
         studio=("Das Studio – Hermetic Path Sound Studio, Bozen",
@@ -56,7 +56,7 @@ C["de"] = dict(
               cta1="Kontakt", cta2="Sprecher anhören"),
     home=dict(
         fields_h="Was wir für Ihre Produktion tun",
-        fields=[("film", "Film", "Tonpostproduktion von A bis Z, ADR und Synchron."),
+        fields=[("film", "Film", "Tonpostproduktion von A bis Z und ADR."),
                 ("voice", "Stimme", "Muttersprachliche Sprecher, Hörbücher und Podcasts."),
                 ("sound", "Sound", "Sounddesign, Foley und Soundscapes."),
                 ("broadcast", "Broadcast", "Restaurierung und Mischung nach EBU R128."),
@@ -139,7 +139,7 @@ C["it"] = dict(
         home=("Hermetic Path Sound Studio – Post-produzione audio e musica, Bolzano",
               "Hermetic Path Sound Studio, Bolzano. Post-produzione audio per film, ADR, speaker in italiano, tedesco e inglese, musica, sound design e mix."),
         services=("Servizi – Hermetic Path Sound Studio, Bolzano",
-                  "Post audio film, ADR e doppiaggio, speaker, audiolibri e podcast, sound design, mix broadcast EBU R128, musica e mix."),
+                  "Post audio film, ADR, speaker, audiolibri e podcast, sound design, mix broadcast EBU R128, musica e mix."),
         voices=("Speaker – Hermetic Path Sound Studio, Bolzano",
                 "Speaker madrelingua in italiano, tedesco e inglese per spot, video istituzionali, documentari e TV. Registrazione e direzione nello studio di Bolzano."),
         studio=("Lo studio – Hermetic Path Sound Studio, Bolzano",
@@ -152,7 +152,7 @@ C["it"] = dict(
               cta1="Contatti", cta2="Ascolta gli speaker"),
     home=dict(
         fields_h="Cosa facciamo per la tua produzione",
-        fields=[("film", "Film", "Post-produzione audio dalla A alla Z, ADR e doppiaggio."),
+        fields=[("film", "Film", "Post-produzione audio dalla A alla Z e ADR."),
                 ("voice", "Voce", "Speaker madrelingua, audiolibri e podcast."),
                 ("sound", "Suono", "Sound design, Foley e paesaggi sonori."),
                 ("broadcast", "Broadcast", "Restauro e mix conformi a EBU R128."),
@@ -235,7 +235,7 @@ C["en"] = dict(
         home=("Hermetic Path Sound Studio – Audio post-production and music, Bolzano",
               "Hermetic Path Sound Studio, Bolzano. Audio post-production for film, ADR, voice talent in Italian, German and English, music, sound design and mixing."),
         services=("Services – Hermetic Path Sound Studio, Bolzano",
-                  "Film audio post, ADR and dubbing, voice talent, audiobooks and podcasts, sound design, broadcast mixes to EBU R128, music and mixing."),
+                  "Film audio post, ADR, voice talent, audiobooks and podcasts, sound design, broadcast mixes to EBU R128, music and mixing."),
         voices=("Voices – Hermetic Path Sound Studio, Bolzano",
                 "Native voice talent in Italian, German and English for commercials, corporate films, documentaries and TV. Recorded and directed in our Bolzano studio."),
         studio=("The studio – Hermetic Path Sound Studio, Bolzano",
@@ -248,7 +248,7 @@ C["en"] = dict(
               cta1="Contact", cta2="Listen to the voices"),
     home=dict(
         fields_h="What we do for your production",
-        fields=[("film", "Film", "Audio post from start to finish, ADR and dubbing."),
+        fields=[("film", "Film", "Audio post from start to finish and ADR."),
                 ("voice", "Voice", "Native voice talent, audiobooks and podcasts."),
                 ("sound", "Sound", "Sound design, Foley and soundscapes."),
                 ("broadcast", "Broadcast", "Restoration and mixes to EBU R128."),
@@ -467,11 +467,11 @@ ABOUT["en"] = dict(
 for _l in ABOUT:
     C[_l]["about"] = ABOUT[_l]
 C["de"]["meta"]["about"] = ("Über uns – Hermetic Path Sound Studio, Bozen",
-    "Daniel Bovolon und Aaron Giaier: Filmton, Sounddesign und Synchronschnitt für Kino, Streaming und Festivals – aus Berlin zurück in Bozen.")
+    "Daniel Bovolon und Aaron Giaier: Filmton, Sounddesign, ADR und Postproduktion für Kino, Streaming und Festivals – aus Berlin zurück in Bozen.")
 C["it"]["meta"]["about"] = ("Chi siamo – Hermetic Path Sound Studio, Bolzano",
-    "Daniel Bovolon e Aaron Giaier: suono per il cinema, sound design e montaggio per il doppiaggio per cinema, streaming e festival, da Berlino a Bolzano.")
+    "Daniel Bovolon e Aaron Giaier: suono per il cinema, sound design, ADR e post-produzione per cinema, streaming e festival, da Berlino a Bolzano.")
 C["en"]["meta"]["about"] = ("About – Hermetic Path Sound Studio, Bolzano",
-    "Daniel Bovolon and Aaron Giaier: film sound, sound design and dubbing editing for cinema, streaming and festivals, from Berlin back to Bolzano.")
+    "Daniel Bovolon and Aaron Giaier: film sound, sound design, ADR and post-production for cinema, streaming and festivals, from Berlin back to Bolzano.")
 
 
 # ---------------------------------------------------------------- Grafik
