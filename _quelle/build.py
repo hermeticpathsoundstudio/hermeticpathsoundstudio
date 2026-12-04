@@ -644,6 +644,8 @@ def page_home(x):
   <div>{clients(x)}</div>
 </div></section>
 
+{music_section(x)}
+
 <section class="section"><div class="wrap split">
   <div class="side"><h2 class="h2">{h["studio_h"]}</h2></div>
   <div class="stack-lg"><p class="lede">{c["studio"]["p1"]}</p><p><a class="link" href="{x.u("studio")}">{h["studio_link"]}</a></p></div>
@@ -685,6 +687,8 @@ def page_about(x):
   </div>
 </div></section>'''
     out += f'''
+{music_section(x)}
+
 <section class="section stone"><div class="wrap split">
   <div class="side"><h2 class="h2">{h["clients_h"]}</h2></div>
   <div>{clients(x)}</div>
@@ -959,6 +963,65 @@ def home_picks(x):
     return f'''<section class="section dark picks"><div class="wrap">
   <div class="sec-head"><h2 class="h2">{L["home_h"]}</h2><a class="link" href="{x.u("catalog")}">{L["home_link"]}</a></div>
   <ul class="crate crate-4">{cards}</ul>
+</div></section>'''
+
+
+# ---------------------------------------------------------------- Musik (eigene Projekte)
+MUSIC = dict(
+    de=dict(h="Unsere Musik", lede="Neben der Arbeit für andere machen wir eigene Musik: ein Label und ein Live-Projekt.",
+            listen="Anhören auf"),
+    it=dict(h="La nostra musica", lede="Accanto al lavoro per gli altri, facciamo musica nostra: un'etichetta e un progetto live.",
+            listen="Ascolta su"),
+    en=dict(h="Our music", lede="Alongside our work for others, we make our own music: a label and a live project.",
+            listen="Listen on"),
+)
+MUSIC_PROJECTS = [
+    dict(
+        key="nine", name="The Nine Records", tone="em",
+        by=dict(de="Label von Aaron Giaier, Berlin", it="Etichetta di Aaron Giaier, Berlino", en="Label by Aaron Giaier, Berlin"),
+        text=dict(de="Elektronik, filmische Klangräume und improvisierte Musik. Zuletzt erschienen: ENNEAD – EP Nr. 1 und Cycle 3: Portal to Vox Nova (2025).",
+                  it="Elettronica, paesaggi sonori cinematografici e musica improvvisata. Ultime uscite: ENNEAD – EP Nr. 1 e Cycle 3: Portal to Vox Nova (2025).",
+                  en="Electronics, cinematic soundscapes and improvised music. Latest releases: ENNEAD – EP Nr. 1 and Cycle 3: Portal to Vox Nova (2025)."),
+        links=[("Bandcamp", "https://theninerecords.bandcamp.com"),
+               ("SoundCloud", "https://soundcloud.com/schwarzbild_condition")],
+    ),
+    dict(
+        key="mudral", name="Mudral", tone="red",
+        by=dict(de="Live-Elektronik von Daniel Bovolon", it="Elettronica live di Daniel Bovolon", en="Live electronics by Daniel Bovolon"),
+        text=dict(de="Elektroakustische Live-Sets zwischen Feldaufnahme, Rhythmus und Raum, Debüt im Festsaal Kreuzberg. 2026 erscheint die EP „Dance of Fire“ bei Heidrun Records.",
+                  it="Live set elettroacustici tra registrazioni sul campo, ritmo e spazio, debutto al Festsaal Kreuzberg. Nel 2026 esce l'EP «Dance of Fire» per Heidrun Records.",
+                  en="Electroacoustic live sets between field recording, rhythm and space, debut at Festsaal Kreuzberg. The EP “Dance of Fire” is out on Heidrun Records in 2026."),
+        links=[("SoundCloud", "https://soundcloud.com/mudral_music"),
+               ("Bandcamp", "https://danielbovolon.bandcamp.com")],
+    ),
+]
+
+
+def music_section(x):
+    m = MUSIC[x.lang]
+    cards = ""
+    for i, p in enumerate(MUSIC_PROJECTS):
+        rnd = random.Random("music-" + p["key"])
+        pts = []
+        c, w = rnd.uniform(.35, .7), rnd.uniform(.08, .13)
+        f, ph = rnd.uniform(.2, .3), rnd.uniform(0, 6.28)
+        for k in range(0, 241):
+            xx = k * 2.5
+            u = xx / 600.0
+            env = math.exp(-((u - c) / w) ** 2)
+            pts.append("%.1f %.1f" % (xx, 20 - 16 * env * math.sin(xx * f + ph)))
+        links = "".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s %s">%s</a>' % (u, m["listen"], t, t)
+                        for t, u in p["links"])
+        cards += f'''<article class="mus mus-{p["tone"]}"{x.anchor("music-" + p["key"])}>
+    <svg class="mus-sig" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M{" L".join(pts)}"/></svg>
+    <h3 class="mus-name">{p["name"]}</h3>
+    <p class="mus-by">{p["by"][x.lang]}</p>
+    <p class="mus-text">{p["text"][x.lang]}</p>
+    <p class="mus-links">{links}</p>
+  </article>'''
+    return f'''<section class="section dark music"><div class="wrap">
+  <div class="sec-head"><h2 class="h2">{m["h"]}</h2><p class="mus-lede">{m["lede"]}</p></div>
+  <div class="mus-grid">{cards}</div>
 </div></section>'''
 
 

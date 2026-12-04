@@ -347,7 +347,11 @@ CATALOG = [
                "con Christopher Bo. Uscito il 15 marzo 2025.",
                "Electronics, cinematic soundscapes and atmospheres: a joint project by Aaron Giaier, Alessandro Ruggi and Ernesto Ruiz Vicente, "
                "with Christopher Bo. Released on 15 March 2025."),
-        team=[(T("Mit", "Con", "With"), "Alessandro Ruggi, Ernesto Ruiz Vicente, Christopher Bo")],
+        team=[(T("Mit", "Con", "With"), "Alessandro Ruggi, Ernesto Ruiz Vicente, Christopher Bo"),
+              (T("Mastering", "Mastering", "Mastering"), "Giorgio Cattaneo")],
+        recog=[T("Debüt des Projekts ENNEAD, gebaut um die Zahl Neun", "Debutto del progetto ENNEAD, costruito attorno al numero nove",
+                 "Debut of the ENNEAD project, built around the number nine"),
+               "Mental Abstractionism · Cosmic · Quante Volte · Still Here! · Unknown"],
         links=[(LISTEN, "https://theninerecords.bandcamp.com/album/ennead-ep-nr-1")],
     ),
     dict(
@@ -365,6 +369,22 @@ CATALOG = [
         recog=[T("Catalyst Cassette Volume One, Seite A"), T("Album „From Instinct to Madness“", "Album «From Instinct to Madness»", "Album “From Instinct to Madness”")],
         links=[(LISTEN, "https://schwarzbildcondition.bandcamp.com/album/from-instinct-to-madness"),
                (T("Catalyst Cassette"), "https://catalyst-berlin.com/stories/catalyst-cassette-volume-one")],
+    ),
+    dict(
+        slug="anomalia-boom-2018", who="aaron", cat="music", year="2018", sort=2018.6, tone="stone",
+        title="Anomalia live – Boom. Festival",
+        kind=T("Live-Set, „.mood“ beim Boom. Festival", "Live set, «.mood» al Boom. Festival", "Live set, “.mood” at Boom. Festival"),
+        role=T("Live-Performance", "Live performance", "Live performance"),
+        place=T("Sarnthein, Südtirol", "Sarentino, Alto Adige", "Sarnthein, South Tyrol"),
+        desc=T("Am 17. und 18. August 2018 präsentierte das Boom. Festival in Sarnthein „.mood“ – Aaron spielte als Anomalia ein Live-Set, "
+               "im selben Line-up wie Shlømo und Stimming.",
+               "Il 17 e 18 agosto 2018 il Boom. Festival di Sarentino ha presentato «.mood»: Aaron ha suonato un live set come Anomalia, "
+               "nello stesso line-up di Shlømo e Stimming.",
+               "On 17 and 18 August 2018 Boom. Festival in Sarnthein presented “.mood” – Aaron played a live set as Anomalia, "
+               "on the same line-up as Shlømo and Stimming."),
+        recog=[T("Line-up u. a. mit Shlømo (live), Stimming (live), nthng, Etapp Kyle",
+                 "Line-up con, tra gli altri, Shlømo (live), Stimming (live), nthng, Etapp Kyle",
+                 "Line-up including Shlømo (live), Stimming (live), nthng, Etapp Kyle")],
     ),
     dict(
         slug="anomalia", who="aaron", cat="music", year="2017", sort=2017.6, tone="stone",
@@ -500,7 +520,7 @@ HOME_PICKS = ["la-grazia", "tshegl", "fest", "threading-pasts"]
 # was hier fehlt, kommt ans Ende.
 ORDER = ["la-grazia", "tshegl", "fest", "detektiv-conan-film-28", "threading-pasts", "bring-her-back",
          "anything-that-moves", "one-square", "klingenthal", "wolfhaus", "tarot", "exira-string-quartet", "gluehendes-feuer",
-         "dormiveglia", "detektiv-conan", "wilhelm", "julius-heimann-quartet", "schwarzbild-condition",
+         "dormiveglia", "detektiv-conan", "wilhelm", "julius-heimann-quartet", "anomalia-boom-2018", "schwarzbild-condition",
          "born-to-live-in-berlin", "streaming", "vorspuelung", "ido", "out-of-the-nest", "ennead", "analog", "patchokrog",
          "subzero", "anomalia"]
 
