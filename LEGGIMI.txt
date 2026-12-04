@@ -10,7 +10,8 @@ ITALIANO
 Struttura
   index.html          porta automaticamente alla lingua giusta
                       (?lang=de / ?lang=en / ?lang=it funziona ancora)
-  it/  de/  en/       6 pagine per lingua: Home, Chi siamo, Servizi, Speaker, Studio, Contatti
+  it/  de/  en/       7 pagine per lingua: Home, Noi, Servizi, Catalogo, Speaker, Studio, Contatti
+  img/katalog/        immagini del catalogo (quadrate, circa 1200x1200 px)
   assets/             foglio di stile, script, caratteri Cormorant e Hanken Grotesk
                       (ospitati qui, nessuna richiesta a Google)
   img/                foto del team (daniel.jpg, aaron.jpg, verticali 4:5)
@@ -36,6 +37,12 @@ Aggiungere uno speaker
   Finché una lingua non ha speaker, il sito mostra "In arrivo".
   Nomi file: solo minuscole, numeri e trattini.
 
+Catalogo
+  Tutti i lavori (testi IT/DE/EN, ruoli, regia, festival, link) sono in _quelle/katalog.py.
+  Per dare a un lavoro una vera immagine (fotogramma o locandina, con il permesso della produzione):
+  salvala quadrata come _quelle/assets_in/img/katalog/<slug>.jpg e rigenera il sito.
+  Senza immagine il sito disegna una copertina tipografica.
+
 Cambiare le foto del team
   Sostituisci img/daniel.jpg o img/aaron.jpg (verticale 4:5, es. 800x1000 px).
 
@@ -52,6 +59,11 @@ DEUTSCH
 E-Mail und Partita IVA
   Stehen in studio-config.js (E-Mail ist eingetragen). Partita IVA noch ergänzen;
   sie erscheint dann in der Fußzeile aller Seiten.
+
+Katalog
+  Alle Arbeiten stehen in _quelle/katalog.py. Ein echtes Bild (Standbild oder Plakat, mit
+  Erlaubnis der Produktion) quadratisch als _quelle/assets_in/img/katalog/<slug>.jpg ablegen
+  und neu bauen; ohne Bild entsteht ein typografisches Cover.
 
 Sprecher hinzufügen
   Foto nach speakers/foto/, Demo nach speakers/audio/, dann den Beispielblock

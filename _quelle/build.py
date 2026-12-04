@@ -9,7 +9,9 @@ Ergebnis:
 
 Texte stehen unten im Wörterbuch C, das Aussehen in src/site.css.
 """
-import base64, json, math, os, random, shutil
+import base64, json, math, os, random, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import katalog as K
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
@@ -19,11 +21,11 @@ BASE_URL = "https://www.hermeticpathsoundstudio.com"
 YEAR = "2026"
 
 LANGS = ["de", "it", "en"]
-PAGES = ["home", "about", "services", "voices", "studio", "contact"]
+PAGES = ["home", "about", "services", "catalog", "voices", "studio", "contact"]
 SLUG = {
-    "de": {"home": "index", "about": "ueber-uns", "services": "leistungen", "voices": "sprecher", "studio": "studio", "contact": "kontakt"},
-    "it": {"home": "index", "about": "chi-siamo", "services": "servizi", "voices": "speaker", "studio": "studio", "contact": "contatti"},
-    "en": {"home": "index", "about": "about", "services": "services", "voices": "voices", "studio": "studio", "contact": "contact"},
+    "de": {"home": "index", "about": "ueber-uns", "services": "leistungen", "catalog": "katalog", "voices": "sprecher", "studio": "studio", "contact": "kontakt"},
+    "it": {"home": "index", "about": "chi-siamo", "services": "servizi", "catalog": "catalogo", "voices": "speaker", "studio": "studio", "contact": "contatti"},
+    "en": {"home": "index", "about": "about", "services": "services", "catalog": "catalogue", "voices": "voices", "studio": "studio", "contact": "contact"},
 }
 FONTS = [
     ("Cormorant", "normal", "300 700", "100%", "cormorant/files/cormorant-latin-wght-normal.woff2"),
@@ -466,6 +468,9 @@ ABOUT["en"] = dict(
 
 for _l in ABOUT:
     C[_l]["about"] = ABOUT[_l]
+    C[_l]["nav"]["catalog"] = K.LABELS[_l]["nav"]
+    C[_l]["meta"]["catalog"] = K.LABELS[_l]["meta"]
+    C[_l]["cat"] = K.LABELS[_l]
 C["de"]["meta"]["about"] = ("Über uns – Hermetic Path Sound Studio, Bozen",
     "Daniel Bovolon und Aaron Giaier: Filmton, Sounddesign, ADR und Postproduktion für Kino, Streaming und Festivals – aus Berlin zurück in Bozen.")
 C["it"]["meta"]["about"] = ("Chi siamo – Hermetic Path Sound Studio, Bolzano",
@@ -490,7 +495,7 @@ def logo(x, cls="logo"):
     """Schriftzug-Logo als Vektorgrafik (hps-logo-light.svg: für dunklen Grund, hps-logo.svg: Original)."""
     return '<img class="%s" src="%shps-logo-light.svg" alt="Hermetic Path Sound Studio" width="554" height="153">' % (cls, x.root)
 
-TRACE_POS = dict(about=0.18, services=0.36, voices=0.54, studio=0.72, contact=0.9)
+TRACE_POS = dict(about=0.16, services=0.32, catalog=0.47, voices=0.6, studio=0.74, contact=0.9)
 
 def trace_svg(page):
     """Signallinie unter dem Seitentitel; der Ausschlag sitzt je Seite an einer anderen Stelle."""
@@ -537,11 +542,19 @@ def header(x):
 </div></header>'''
 
 
+def touch(href, text, cls="", attrs=""):
+    """Kuratiertes Kontakt-Element: kursiver Schriftzug mit kleiner Signallinie statt Knopf."""
+    return ('<a class="touch %s" href="%s"%s><span class="touch-t">%s</span>'
+            '<svg class="touch-sig" viewBox="0 0 132 24" aria-hidden="true">'
+            '<path d="M1 12H58c3 0 4-8 6.5-8s3.5 16 6 16 3-11 5.5-11 2.5 6 4 6H126"/>'
+            '<path class="touch-tip" d="M118 6.5 126 12l-8 5.5"/></svg></a>') % (cls, href, attrs, text)
+
+
 def closing(x):
     c = x.c["cta"]
     return f'''<section class="closing dark"><div class="wrap">
   <div><h2>{c["h"]}</h2></div>
-  <div class="btn-row"><a class="btn btn-primary" href="{x.u("contact")}">{c["btn"]}</a></div>
+  <div class="closing-act">{touch(x.u("contact"), c["btn"])}</div>
 </div></section>'''
 
 
@@ -571,7 +584,7 @@ LANG_COLS = [("it", "Italiano"), ("de", "Deutsch"), ("en", "English")]
 
 
 def languages_band(x, heading=None):
-    cols = "".join('<li lang="%s"><span class="code">%s</span><span class="name">%s</span></li>' % (l, l.upper(), n) for l, n in LANG_COLS)
+    cols = "".join('<li lang="%s"><span class="name">%s</span></li>' % (l, n) for l, n in LANG_COLS)
     head = '<h2 class="langs-h">%s</h2>' % heading if heading else ""
     text = '<p class="statement">%s</p>' % x.c["lang_text"] if heading else ""
     return f'''<section class="section dark langs-band"><div class="wrap">
@@ -605,7 +618,7 @@ def page_home(x):
   <canvas class="scope" data-scope="full" aria-hidden="true"></canvas>
   <div class="wrap hero-foot">
     <p class="hero-lede">{hero["lede"]}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="{x.u("contact")}">{hero["cta1"]}</a><a class="btn btn-quiet" href="{x.u("voices")}">{hero["cta2"]}</a></div>
+    <div class="hero-act">{touch(x.u("contact"), hero["cta1"], "touch-sm")}<a class="quiet-link" href="{x.u("voices")}">{hero["cta2"]}</a></div>
   </div>
 </section>
 
@@ -623,6 +636,8 @@ def page_home(x):
     <div class="duo">{"".join('<a href="%s">%s<span class="who">%s<span class="role">%s</span></span></a>' % (x.u("about", anchor=p["key"]), x.portrait(p["key"], p["name"], p["initials"]), p["name"], p["role"]) for p in ab["people"])}</div>
   </div>
 </div></section>
+
+{home_picks(x)}
 
 <section class="section stone"><div class="wrap split">
   <div class="side"><h2 class="h2">{h["clients_h"]}</h2></div>
@@ -752,7 +767,7 @@ def page_contact(x):
     return f'''
 <section class="page-head dark contact-head"><div class="wrap">
   <h1 class="h1">{k["h"]}</h1>
-  <p class="btn-row contact-cta"><a class="btn btn-primary" href="{x.u("contact")}" data-mailto>{k["btn"]}</a></p>
+  <p class="contact-cta">{touch(x.u("contact"), k["btn"], "", " data-mailto")}</p>
   <a class="mail unset" href="{x.u("contact")}" data-email data-email-text></a>
   <div class="contact-row">
     <div><p class="label">{k["where"]}</p><p>{k["addr"]}</p></div>
@@ -763,7 +778,191 @@ def page_contact(x):
 '''
 
 
-RENDER = dict(home=page_home, about=page_about, services=page_services, voices=page_voices, studio=page_studio, contact=page_contact)
+# ---------------------------------------------------------------- Katalog
+TONES = {  # Grund, Schrift, Signal
+    "ink": ("#1c1a17", "#f1ece2", "#3f9b77"),
+    "coal": ("#2b2723", "#f1ece2", "#d0493f"),
+    "emerald": ("#15372c", "#eee8db", "#9ccfb5"),
+    "oxblood": ("#3a1715", "#f3e9e1", "#e3887d"),
+    "stone": ("#d2cbbd", "#161412", "#a8322f"),
+    "paper": ("#eee9df", "#161412", "#1d6a4f"),
+}
+WHO_NAME = {"daniel": "Daniel Bovolon", "aaron": "Aaron Giaier"}
+
+
+def tx(v, lang):
+    return v.get(lang, v.get("de", "")) if isinstance(v, dict) else (v or "")
+
+
+def esc(t):
+    return (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def whos(e):
+    return e["who"] if isinstance(e["who"], list) else [e["who"]]
+
+
+def has_img(e):
+    return os.path.exists(os.path.join(HERE, "assets_in", "img", "katalog", e["slug"] + ".jpg"))
+
+
+def wrap_words(title, width=13):
+    lines, cur = [], ""
+    for w in title.split():
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    lines.append(cur)
+    return lines
+
+
+def cover_svg(e, n):
+    """Typografisches Cover: Grundfarbe, Signallinie mit eigenem Ausschlag, Titel kursiv."""
+    rnd = random.Random(e["slug"])
+    bg, fg, ac = TONES[e.get("tone", "ink")]
+    bursts = [(rnd.uniform(.18, .82), rnd.uniform(.07, .14), rnd.uniform(.65, 1.0))]
+    if rnd.random() < .65:
+        bursts.append((rnd.uniform(.12, .88), rnd.uniform(.04, .09), rnd.uniform(.3, .6)))
+    f1, f2, ph = rnd.uniform(.16, .26), rnd.uniform(.05, .09), rnd.uniform(0, 6.28)
+    pts = []
+    for i in range(0, 261):
+        x = 40 + i * 2
+        u = (x - 40) / 520.0
+        env = sum(a * math.exp(-((u - c) / w) ** 2) for c, w, a in bursts)
+        y = 250 - 62 * env * (0.72 * math.sin(x * f1 + ph) + 0.28 * math.sin(x * f2 + ph * 1.7))
+        pts.append("%d %.1f" % (x, y))
+    lines = wrap_words(e["title"])
+    longest = max(len(l) for l in lines)
+    size = min(84, 510 / (0.47 * max(longest, 5)), 215 / len(lines))
+    y_last = 522
+    tspans = "".join('<tspan x="40" y="%.0f">%s</tspan>' % (y_last - (len(lines) - 1 - i) * size, esc(l))
+                     for i, l in enumerate(lines))
+    who = " / ".join(WHO_NAME[w] for w in whos(e))
+    return ('<svg class="gen" viewBox="0 0 600 600" role="img" aria-label="%s">'
+            '<rect width="600" height="600" fill="%s"/>'
+            '<text x="40" y="66" fill="%s" opacity=".62" font-family="Hanken Grotesk,sans-serif" font-size="15" letter-spacing="1.2">N° %02d</text>'
+            '<text x="560" y="70" fill="%s" text-anchor="end" font-family="Cormorant,serif" font-size="26">%s</text>'
+            '<path d="M%s" fill="none" stroke="%s" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>'
+            '<text fill="%s" font-family="Cormorant,serif" font-style="italic" font-size="%.0f" letter-spacing="-.5">%s</text>'
+            '<text x="40" y="566" fill="%s" opacity=".62" font-family="Hanken Grotesk,sans-serif" font-size="15" letter-spacing=".3">%s</text>'
+            '</svg>') % (esc(e["title"]), bg, fg, n, fg, esc(e["year"]), " L".join(pts), ac, fg, size, tspans, fg, esc(who))
+
+
+def cover(x, e, n):
+    if has_img(e):
+        return ('<img src="%simg/katalog/%s.jpg" alt="%s" width="1200" height="1200" loading="lazy" decoding="async">'
+                % (x.root, e["slug"], esc(e["title"])))
+    return cover_svg(e, n)
+
+
+def rec_more(x, e):
+    L, lang = x.c["cat"], x.lang
+    facts = [(L["f_year"], e["year"]), (L["f_role"], tx(e.get("role"), lang)), (L["f_dir"], e.get("director", "")),
+             (L["f_prod"], e.get("prod", "")), (L["f_place"], tx(e.get("place"), lang)),
+             (L["f_who"], ", ".join(WHO_NAME[w] for w in whos(e)))]
+    dl = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, esc(v)) for k, v in facts if v)
+    out = ['<p class="d-kind">%s</p>' % esc(tx(e["kind"], lang)),
+           '<h2 class="d-title">%s</h2>' % esc(e["title"]),
+           '<p class="d-desc">%s</p>' % esc(tx(e["desc"], lang)),
+           '<dl class="d-facts">%s</dl>' % dl]
+    if e.get("recog"):
+        out.append('<div class="d-block"><h3>%s</h3><ul class="d-recog">%s</ul></div>'
+                   % (L["recog"], "".join("<li>%s</li>" % esc(tx(r, lang)) for r in e["recog"])))
+    if e.get("team"):
+        out.append('<div class="d-block"><h3>%s</h3><ul class="d-team">%s</ul></div>'
+                   % (L["team"], "".join('<li><span>%s</span>%s</li>' % (esc(tx(k, lang)), esc(v)) for k, v in e["team"])))
+    if e.get("thanks"):
+        out.append('<div class="d-block"><h3>%s</h3><p>%s</p></div>' % (L["thanks"], esc(tx(e["thanks"], lang))))
+    if e.get("links"):
+        out.append('<p class="d-links">%s</p>' % "".join(
+            '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), esc(tx(t, lang))) for t, u in e["links"]))
+    return "".join(out)
+
+
+def sorted_catalog():
+    rank = {slug: i for i, slug in enumerate(K.ORDER)}
+    return sorted(K.CATALOG, key=lambda e: (rank.get(e["slug"], 999), -e["sort"]))
+
+
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+
+
+def page_catalog(x):
+    L, lang = x.c["cat"], x.lang
+    items = sorted_catalog()
+    years = [int(e["year"][:4]) for e in items] + [int(e["year"][-4:]) for e in items]
+    recs = []
+    for n, e in enumerate(items, 1):
+        sid = ' id="k-%s"' % e["slug"] if x.mode == "site" else ""
+        recs.append(
+            '<li class="rec tone-%s"%s data-slug="%s" data-cat="%s" data-who="%s">'
+            '<button class="sleeve" type="button" aria-haspopup="dialog" aria-label="%s %s">'
+            '<span class="disc" aria-hidden="true"></span><span class="cover">%s</span></button>'
+            '<h3 class="rec-t">%s</h3><p class="rec-m"><span>%s</span> %s</p>'
+            '<div class="rec-more" hidden>%s</div></li>'
+            % (e.get("tone", "ink"), sid, e["slug"], e["cat"], " ".join(whos(e)), L["open"], esc(e["title"]),
+               cover(x, e, n), esc(e["title"]), esc(e["year"]), esc(tx(e["role"], lang)), rec_more(x, e)))
+    segs_cat = "".join('<button type="button" data-f-cat="%s" aria-pressed="%s">%s</button>'
+                       % (k, "true" if k == "all" else "false", v) for k, v in L["cats"].items())
+    segs_who = "".join('<button type="button" data-f-who="%s" aria-pressed="%s">%s</button>'
+                       % (k, "true" if k == "all" else "false", v) for k, v in L["whos"].items())
+    count = L["count"].format(n=len(items))
+    num = {e["slug"]: n for n, e in enumerate(items, 1)}
+    by = {e["slug"]: e for e in items}
+    fan = "".join('<span class="fan-i">%s</span>' % cover(x, by[s], num[s]) for s in K.FAN)
+    return f'''
+<section class="page-head dark cat-head"><div class="cat-fan" aria-hidden="true">{fan}</div><div class="wrap">
+  <h1 class="h1">{L["h"]}</h1>
+  <p class="lede">{L["lede"]}</p>
+  <p class="cat-sum">{count}, {min(years)}&ndash;{max(years)}</p>
+</div>
+{trace_svg(x.page)}</section>
+
+<section class="section dark cat" data-count="{esc(L["count"])}" data-count1="{esc(L["count1"])}"><div class="wrap">
+  <div class="cat-bar">
+    <div class="seg" role="group" aria-label="{L["cat_label"]}">{segs_cat}</div>
+    <div class="seg seg-who" role="group" aria-label="{L["who_label"]}">{segs_who}</div>
+    <p class="cat-count" aria-live="polite">{count}</p>
+  </div>
+  <ul class="crate">{"".join(recs)}</ul>
+  <p class="cat-note">{L["note"]}</p>
+</div>
+<dialog class="cat-dlg" aria-label="{L["h"]}">
+  <div class="dlg-bar">
+    <button type="button" class="dlg-prev" aria-label="{L["prev"]}">{ARROW}</button>
+    <span class="dlg-pos"></span>
+    <button type="button" class="dlg-next" aria-label="{L["next"]}">{ARROW}</button>
+    <button type="button" class="dlg-close" aria-label="{L["close"]}" autofocus>{CROSS}</button>
+  </div>
+  <div class="dlg-in">
+    <div class="dlg-art"></div>
+    <div class="dlg-txt"></div>
+  </div>
+</dialog>
+</section>
+'''
+
+
+def home_picks(x):
+    L, lang = x.c["cat"], x.lang
+    order = {e["slug"]: n for n, e in enumerate(sorted_catalog(), 1)}
+    by = {e["slug"]: e for e in K.CATALOG}
+    cards = "".join(
+        '<li><a class="pick tone-%s" href="%s"><span class="sleeve"><span class="disc" aria-hidden="true"></span>'
+        '<span class="cover">%s</span></span><span class="rec-t">%s</span>'
+        '<span class="rec-m"><span>%s</span> %s</span></a></li>'
+        % (by[s].get("tone", "ink"), x.u("catalog", anchor="k-" + s), cover(x, by[s], order[s]), esc(by[s]["title"]),
+           esc(by[s]["year"]), esc(tx(by[s]["role"], lang))) for s in K.HOME_PICKS)
+    return f'''<section class="section dark picks"><div class="wrap">
+  <div class="sec-head"><h2 class="h2">{L["home_h"]}</h2><a class="link" href="{x.u("catalog")}">{L["home_link"]}</a></div>
+  <ul class="crate crate-4">{cards}</ul>
+</div></section>'''
+
+
+RENDER = dict(home=page_home, catalog=page_catalog, about=page_about, services=page_services, voices=page_voices, studio=page_studio, contact=page_contact)
 
 
 def body(x):

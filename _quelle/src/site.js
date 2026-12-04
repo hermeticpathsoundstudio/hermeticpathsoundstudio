@@ -209,4 +209,80 @@
   audio.addEventListener("loadedmetadata", function () { if (current) current.querySelector(".time").textContent = fmt(audio.duration); });
   audio.addEventListener("ended", function () { if (current) { current.classList.remove("playing"); current.querySelector(".bar i").style.width = "0"; } });
   window.__hpStopAudio = stopAudio;
+
+  /* ---------- Katalog: Filter und Detailansicht ---------- */
+  each(".cat", function (cat) {
+    var site = rootOf(cat) === "../";
+    var recs = Array.prototype.slice.call(cat.querySelectorAll(".rec"));
+    var countEl = cat.querySelector(".cat-count");
+    var fmtN = cat.getAttribute("data-count"), fmt1 = cat.getAttribute("data-count1");
+    var fCat = "all", fWho = "all";
+    function apply() {
+      var n = 0;
+      recs.forEach(function (r) {
+        var ok = (fCat === "all" || r.getAttribute("data-cat") === fCat) &&
+                 (fWho === "all" || (" " + r.getAttribute("data-who") + " ").indexOf(" " + fWho + " ") > -1);
+        r.hidden = !ok; if (ok) n++;
+      });
+      if (countEl) countEl.textContent = n === 1 ? fmt1 : fmtN.replace("{n}", n);
+    }
+    function seg(attr, set) {
+      each("[" + attr + "]", function (b) {
+        b.addEventListener("click", function () {
+          set(b.getAttribute(attr));
+          each("[" + attr + "]", function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); }, cat);
+          apply();
+        });
+      }, cat);
+    }
+    seg("data-f-cat", function (v) { fCat = v; });
+    seg("data-f-who", function (v) { fWho = v; });
+
+    var dlg = cat.querySelector(".cat-dlg");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    var art = dlg.querySelector(".dlg-art"), txt = dlg.querySelector(".dlg-txt"), pos = dlg.querySelector(".dlg-pos");
+    var cur = null, opener = null;
+    function visible() { return recs.filter(function (r) { return !r.hidden; }); }
+    function show(r) {
+      cur = r;
+      var tone = (r.className.match(/tone-[a-z]+/) || [""])[0];
+      art.className = "dlg-art " + tone;
+      art.innerHTML = '<div class="sleeve">' + r.querySelector(".sleeve").innerHTML + "</div>";
+      each("img", function (i) { i.loading = "eager"; }, art);
+      txt.innerHTML = r.querySelector(".rec-more").innerHTML;
+      var v = visible(); pos.textContent = (v.indexOf(r) + 1) + " / " + v.length;
+      dlg.classList.remove("on"); void dlg.offsetWidth; dlg.classList.add("on");
+      dlg.scrollTop = 0;
+      if (site) { try { history.replaceState(null, "", "#k-" + r.getAttribute("data-slug")); } catch (e) {} }
+    }
+    function open(r, from) {
+      opener = from || null; show(r);
+      if (!dlg.open) dlg.showModal();
+      document.documentElement.classList.add("dlg-lock");
+      dlg.querySelector(".dlg-close").focus({ preventScroll: true });
+      dlg.scrollTop = 0;
+    }
+    function step(d) { var v = visible(); if (!v.length) return; var i = v.indexOf(cur); show(v[(i + d + v.length) % v.length]); }
+    dlg.addEventListener("close", function () {
+      document.documentElement.classList.remove("dlg-lock");
+      if (site) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+      if (opener) opener.focus();
+    });
+    dlg.querySelector(".dlg-close").addEventListener("click", function () { dlg.close(); });
+    dlg.querySelector(".dlg-prev").addEventListener("click", function () { step(-1); });
+    dlg.querySelector(".dlg-next").addEventListener("click", function () { step(1); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+    });
+    recs.forEach(function (r) {
+      var b = r.querySelector(".sleeve");
+      b.addEventListener("click", function () { open(r, b); });
+    });
+    if (site && /^#k-/.test(location.hash)) {
+      var t = cat.querySelector('.rec[data-slug="' + location.hash.slice(3).replace(/[^a-z0-9-]/g, "") + '"]');
+      if (t) open(t, t.querySelector(".sleeve"));
+    }
+  });
+
 })();
