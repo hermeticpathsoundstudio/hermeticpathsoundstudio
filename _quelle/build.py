@@ -799,7 +799,7 @@ TONES = {  # Grund, Schrift, Signal
 WHO_NAME = {"daniel": "Daniel Bovolon", "aaron": "Aaron Giaier"}
 
 # Telefon und Website (sichtbar in Fußzeile und Kontaktseite). Die Straßenadresse bleibt bewusst unveröffentlicht.
-PHONES = [("Daniel", "+39 333 847 7443", "+393338477443"), ("Aaron", "+49 176 61883640", "+4917661883640")]
+PHONES = [("Daniel", "+39 333 847 7443", "+393338477443")]
 DANIEL_WEB = "https://danielbovolon.com"
 OG_IMAGE = "/img/og-hermetic-path.png"
 
@@ -1103,7 +1103,7 @@ def site_page(lang, page):
                          "jobTitle": "Sound Engineer, Sound Designer",
                          "sameAs": [DANIEL_WEB, "https://www.instagram.com/danielbovolon.audio", "https://www.linkedin.com/in/daniel-bovolon-236628415",
                                     "https://soundbetter.com/profiles/728139-daniel-bovolon", "https://soundcloud.com/mudral_music", "https://danielbovolon.bandcamp.com"]},
-                        {"@type": "Person", "name": "Aaron Giaier", "telephone": PHONES[1][1],
+                        {"@type": "Person", "name": "Aaron Giaier",
                          "sameAs": ["https://theninerecords.bandcamp.com", "https://soundcloud.com/schwarzbild_condition"]}],
             "sameAs": [DANIEL_WEB],
         }, ensure_ascii=False)
