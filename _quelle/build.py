@@ -572,6 +572,8 @@ def footer(x):
     <div><p class="foot-title">{f["pages"]}</p><ul class="foot-list">{pages}</ul></div>
     <div><p class="foot-title">{f["contact"]}</p><ul class="foot-list">
       <li><a href="{x.u("contact")}" data-email data-email-text>{c["contact"]["email"]}</a></li>
+      {"".join("<li>%s</li>" % l for l in phone_links())}
+      <li><a href="{DANIEL_WEB}" rel="me">danielbovolon.com</a></li>
       <li>{f["addr"]}</li>
       <li>{c["contact"]["langs_v"]}</li>
     </ul></div>
@@ -678,7 +680,7 @@ def page_about(x):
     <div class="person-side">{x.portrait(p["key"], p["name"], p["initials"])}</div>
     <div class="person-main">
       <h2 class="person-name">{p["name"]}</h2>
-      <p class="person-role">{p["role"]}</p>
+      <p class="person-role">{p["role"]}</p>{'<p class="person-web"><a class="link" href="%s" rel="me">danielbovolon.com</a></p>' % DANIEL_WEB if p["key"] == "daniel" else ""}
       <div class="bio">{bio}</div>
       <div class="namelists">{lists}</div>
       <h3 class="credits-h">{p["credits_h"]}</h3>
@@ -774,6 +776,9 @@ def page_contact(x):
   <p class="contact-cta">{touch(x.u("contact"), k["btn"], "", " data-mailto")}</p>
   <a class="mail unset" href="{x.u("contact")}" data-email data-email-text></a>
   <div class="contact-row">
+    {"".join('<div><p class="label">%s</p><p><a href="tel:%s">%s</a></p></div>' % (name, tel, shown) for name, shown, tel in PHONES)}
+  </div>
+  <div class="contact-row">
     <div><p class="label">{k["where"]}</p><p>{k["addr"]}</p></div>
     <div><p class="label">{k["langs"]}</p><p>{k["langs_v"]}</p></div>
   </div>
@@ -792,6 +797,15 @@ TONES = {  # Grund, Schrift, Signal
     "paper": ("#eee9df", "#161412", "#1d6a4f"),
 }
 WHO_NAME = {"daniel": "Daniel Bovolon", "aaron": "Aaron Giaier"}
+
+# Telefon und Website (sichtbar in Fußzeile und Kontaktseite). Die Straßenadresse bleibt bewusst unveröffentlicht.
+PHONES = [("Daniel", "+39 333 847 7443", "+393338477443"), ("Aaron", "+49 176 61883640", "+4917661883640")]
+DANIEL_WEB = "https://danielbovolon.com"
+OG_IMAGE = "/img/og-hermetic-path.png"
+
+
+def phone_links(sep=" "):
+    return ['<a href="tel:%s">%s%s%s</a>' % (tel, name, sep, shown) for name, shown, tel in PHONES]
 
 
 def tx(v, lang):
@@ -1074,9 +1088,24 @@ def site_page(lang, page):
     if page == "home":
         ld = '<script type="application/ld+json">%s</script>\n' % json.dumps({
             "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Hermetic Path Sound Studio",
+            "alternateName": ["Hermetic Path", "Hermetic Path Studio"],
             "url": BASE_URL + "/", "description": desc, "knowsLanguage": ["it", "de", "en"],
+            "logo": BASE_URL + "/icon-512.png", "image": BASE_URL + OG_IMAGE,
+            "email": "hermeticpathsoundstudio@gmail.com", "telephone": PHONES[0][1],
+            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "name": n, "telephone": t,
+                              "availableLanguage": ["Italian", "German", "English"]} for n, t, _ in PHONES],
+            "areaServed": [{"@type": "AdministrativeArea", "name": "Südtirol / Alto Adige"}, {"@type": "Country", "name": "Italia"},
+                           {"@type": "Country", "name": "Deutschland"}, {"@type": "Country", "name": "Österreich"}, {"@type": "Country", "name": "Schweiz"}],
+            "serviceType": ["Audio-Postproduktion", "Post-produzione audio", "Audio post-production", "ADR", "Sprachaufnahmen",
+                            "Registrazione voci", "Voice recording", "Sounddesign", "Mischung", "Mixing", "Mastering", "Musikproduktion", "Produzione musicale"],
             "address": {"@type": "PostalAddress", "addressLocality": "Bolzano", "postalCode": "39100", "addressRegion": "BZ", "addressCountry": "IT"},
-            "founder": [{"@type": "Person", "name": "Daniel Bovolon"}, {"@type": "Person", "name": "Aaron Giaier"}],
+            "founder": [{"@type": "Person", "name": "Daniel Bovolon", "url": DANIEL_WEB, "telephone": PHONES[0][1],
+                         "jobTitle": "Sound Engineer, Sound Designer",
+                         "sameAs": [DANIEL_WEB, "https://www.instagram.com/danielbovolon.audio", "https://www.linkedin.com/in/daniel-bovolon-236628415",
+                                    "https://soundbetter.com/profiles/728139-daniel-bovolon", "https://soundcloud.com/mudral_music", "https://danielbovolon.bandcamp.com"]},
+                        {"@type": "Person", "name": "Aaron Giaier", "telephone": PHONES[1][1],
+                         "sameAs": ["https://theninerecords.bandcamp.com", "https://soundcloud.com/schwarzbild_condition"]}],
+            "sameAs": [DANIEL_WEB],
         }, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -1092,6 +1121,11 @@ def site_page(lang, page):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{abs_url(lang, page)}">
 <meta property="og:locale" content="{dict(de="de_DE", it="it_IT", en="en_GB")[lang]}">
+<meta property="og:image" content="{BASE_URL + OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hermetic Path Sound Studio, Bolzano · Bozen">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141311">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
