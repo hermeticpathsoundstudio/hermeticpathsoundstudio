@@ -898,7 +898,7 @@ def rec_more(x, e):
     dl = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, esc(v)) for k, v in facts if v)
     out = ['<p class="d-kind">%s</p>' % esc(tx(e["kind"], lang)),
            '<h2 class="d-title">%s</h2>' % esc(e["title"]),
-           '<p class="d-desc">%s</p>' % esc(tx(e["desc"], lang)),
+           '<p class="d-desc">%s</p>' % esc(tx(e["desc"], lang)) if e.get("desc") else "",
            '<dl class="d-facts">%s</dl>' % dl]
     if e.get("recog"):
         out.append('<div class="d-block"><h3>%s</h3><ul class="d-recog">%s</ul></div>'

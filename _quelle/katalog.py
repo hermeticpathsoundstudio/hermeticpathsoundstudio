@@ -477,11 +477,11 @@ ARCHIV_FILM = [e for e in _ALL_ENTRIES if e["cat"] == "film"]
 
 
 LABELS = dict(
-    de=dict(nav="Katalog", h="Katalog", cards_h="Musik und Klangkunst", sum="{f} Film- und Serientitel in zwei Filmografien, dazu {n} Arbeiten aus Musik und Klangkunst",
+    de=dict(nav="Katalog", h="Katalog", cards_h="Musik, Klangkunst, Live und Apps", sum="{f} Film- und Serientitel, dazu {n} Arbeiten aus Musik, Klangkunst, Live und Apps",
             lede="Filme, Serien, Aufnahmen und Klangarbeiten, an denen wir gearbeitet haben – vom Set in Südtirol bis zur Premiere in Venedig.",
             meta=("Katalog – Hermetic Path Sound Studio, Bozen",
                   "Arbeiten von Daniel Bovolon und Aaron Giaier: Filmton, Sounddesign, Mischung, deutsche Fassungen, Musik und Klangkunst."),
-            cats=dict(all="Alles", music="Musik und Aufnahme", art="Klangkunst"),
+            cats=dict(all="Alles", music="Musik und Aufnahme", art="Klangkunst", live="Live", app="Apps"),
             whos=dict(all="Beide", daniel="Daniel", aaron="Aaron"),
             cat_label="Bereich", who_label="Person",
             count="{n} Arbeiten", count1="1 Arbeit",
@@ -490,11 +490,11 @@ LABELS = dict(
             prev="Vorherige Arbeit", next="Nächste Arbeit", close="Schließen", open="Details zu",
             home_h="Ausgewählte Arbeiten", home_link="Zum Katalog",
             note="Bilder: Standbilder und Cover aus den Projekten; wo noch keines vorliegt, ein Cover in unserer Handschrift."),
-    it=dict(nav="Catalogo", h="Catalogo", cards_h="Musica e arte sonora", sum="{f} titoli di cinema e serie in due filmografie, più {n} lavori di musica e arte sonora",
+    it=dict(nav="Catalogo", h="Catalogo", cards_h="Musica, arte sonora, live e app", sum="{f} titoli di cinema e serie, più {n} lavori di musica, arte sonora, live e app",
             lede="Film, serie, registrazioni e lavori sonori a cui abbiamo lavorato: dal set in Alto Adige alla prima a Venezia.",
             meta=("Catalogo – Hermetic Path Sound Studio, Bolzano",
                   "Lavori di Daniel Bovolon e Aaron Giaier: suono per il cinema, sound design, mix, versioni tedesche, musica e arte sonora."),
-            cats=dict(all="Tutto", music="Musica e registrazione", art="Arte sonora"),
+            cats=dict(all="Tutto", music="Musica e registrazione", art="Arte sonora", live="Live", app="App"),
             whos=dict(all="Entrambi", daniel="Daniel", aaron="Aaron"),
             cat_label="Ambito", who_label="Persona",
             count="{n} lavori", count1="1 lavoro",
@@ -503,11 +503,11 @@ LABELS = dict(
             prev="Lavoro precedente", next="Lavoro successivo", close="Chiudi", open="Dettagli su",
             home_h="Lavori scelti", home_link="Vai al catalogo",
             note="Immagini: fotogrammi e copertine dai progetti; dove non c'è ancora un'immagine, una copertina disegnata da noi."),
-    en=dict(nav="Catalogue", h="Catalogue", cards_h="Music and sound art", sum="{f} film and series titles in two filmographies, plus {n} works in music and sound art",
+    en=dict(nav="Catalogue", h="Catalogue", cards_h="Music, sound art, live and apps", sum="{f} film and series titles, plus {n} works in music, sound art, live and apps",
             lede="Films, series, recordings and sound works we have worked on – from the set in South Tyrol to the premiere in Venice.",
             meta=("Catalogue – Hermetic Path Sound Studio, Bolzano",
                   "Work by Daniel Bovolon and Aaron Giaier: film sound, sound design, mixing, German versions, music and sound art."),
-            cats=dict(all="Everything", music="Music and recording", art="Sound art"),
+            cats=dict(all="Everything", music="Music and recording", art="Sound art", live="Live", app="Apps"),
             whos=dict(all="Both", daniel="Daniel", aaron="Aaron"),
             cat_label="Field", who_label="Person",
             count="{n} works", count1="1 work",
@@ -535,15 +535,15 @@ FAN = ["klingenthal", "wilhelm", "anything-that-moves", "subzero", "anomalia-boo
 # "The Mastermind" (Museum Mastermind?), Dokumentarfilm über Donald Trump, BTWAU, Q.Q, NovoC.,
 # S961, S633, S966, MONDE_25_SY_06, UUA_25_SY_15, Elsa.
 CREDITS_TEXT = dict(
-    de=dict(h="Aaron Giaier – Filmografie",
+    de=dict(h="Aaron Giaier – German Dub Production",
             lede="Dialogschnitt, Feinschnitt und Takung für deutsche Fassungen: Kino, Streaming, Serien und Anime "
                  "aus Aarons Jahren in Berliner Synchronstudios, bevor wir Hermetic Path gegründet haben.",
             studios="Studios", count="{n} Titel", link_note="Verlinkte Titel führen zu ihrer Seite bei IMDb."),
-    it=dict(h="Aaron Giaier – Filmografia",
+    it=dict(h="Aaron Giaier – German Dub Production",
             lede="Montaggio dei dialoghi, Feinschnitt e Takung per le versioni tedesche: cinema, streaming, serie e anime "
                  "dagli anni di Aaron negli studi di doppiaggio di Berlino, prima di fondare Hermetic Path.",
             studios="Studi", count="{n} titoli", link_note="I titoli con link portano alla loro pagina su IMDb."),
-    en=dict(h="Aaron Giaier – Filmography",
+    en=dict(h="Aaron Giaier – German Dub Production",
             lede="Dialogue editing, fine editing (Feinschnitt) and timecode segmentation (Takung) for German versions: "
                  "cinema, streaming, series and anime from Aaron's years in Berlin dubbing studios, before we founded Hermetic Path.",
             studios="Studios", count="{n} titles", link_note="Linked titles go to their page on IMDb."),
@@ -627,7 +627,7 @@ DANIEL_TEXT = dict(
                  "between Berlin and South Tyrol.",
             studios="Places", count="{n} titles", link_note="Linked titles go to the film or its credits."),
 )
-DANIEL_PLACES = "Berlin, Bozen / Bolzano"
+DANIEL_PLACES = "Berlin, Bozen / Bolzano, Dresden"
 _D = {e["slug"]: e for e in ARCHIV_FILM}
 _DLINK = {"tshegl": "https://vimeo.com/1070281135", "wolfhaus": "https://vimeo.com/1063071817",
           "out-of-the-nest": "https://www.crew-united.com/de/Out-of-the-Nest__351577.html",
@@ -635,9 +635,75 @@ _DLINK = {"tshegl": "https://vimeo.com/1070281135", "wolfhaus": "https://vimeo.c
 def _d(slug):
     e = _D[slug]
     return dict(t=e["title"], y=e["year"], role=e["role"], url=_DLINK.get(slug))
+_PS = T("Originalton", "Presa diretta", "Production sound")
+_SDM = T("Sounddesign und Mischung", "Sound design e mix", "Sound design and mix")
+def _n(t, y, role, url=None):
+    return dict(t=t, y=y, role=role, url=url)
+# Quelle: danielbovolon.com/#catalog (Stand 08.12.2026); Threading Pasts (Us, Pasts, Mirrors) als ein Eintrag,
+# Muttermal und The Apple Rejecting the Tree je einmal (dort doppelt gelistet).
 DANIEL_CREDITS = [
-    (T("Dokumentarfilme", "Documentari", "Documentaries"), [_d("threading-pasts"), _d("born-to-live-in-berlin"), _d("tshegl")]),
-    (T("Kurz- und Spielfilme", "Cortometraggi e film", "Short and feature films"),
-     [_d("one-square"), _d("ido"), _d("analog"), _d("dormiveglia"), _d("out-of-the-nest"), _d("fest")]),
-    (T("Werbung", "Pubblicità", "Commercials"), [_d("wolfhaus")]),
+    (T("Sounddesign und Mischung", "Sound design e mix", "Sound design and mix"), [
+        _d("threading-pasts"), _d("born-to-live-in-berlin"), _d("one-square"),
+        _n("In the Margins", "2026", _SDM),
+        _n("Muttermal", "2026", T("Originalton, Sounddesign und Mischung", "Presa diretta, sound design e mix",
+                                  "Production sound, sound design and mix")),
+        _n("The Deal", "2026", _SDM),
+        _d("tshegl"), _d("wolfhaus"),
+        _n("Gaza Flashmob", "2025", _SDM),
+        _d("out-of-the-nest"), _d("fest")]),
+    (T("Originalton am Set", "Presa diretta sul set", "Production sound on set"), [
+        _d("ido"), _d("dormiveglia"), _d("analog"),
+        _n("Apart", "2026", _PS), _n("Exposure", "2026", _PS),
+        _n("The Apple Rejecting the Tree", "2025–2026", _PS),
+        _n("Be Safe", "2025", _PS), _n("Fantasia", "2025", _PS), _n("Mit großem K", "2025", _PS),
+        _n("Vignette", "2025", _PS), _n("When Hell Freezes Over", "2025", _PS),
+        _n("Silent Quake", "2024–2025", _PS), _n("Obsessed", "2024", _PS)]),
 ]
+
+
+# ---------------------------------------------------------------- Daniel: weitere Arbeiten (danielbovolon.com/#catalog)
+_PROD = T("Produktion", "Produzione", "Production")
+_LIB = T("Klangbibliothek", "Libreria di suoni", "Sound library")
+_MUDRAL = T("Track von Mudral", "Brano di Mudral", "Track by Mudral")
+def _c(slug, cat, year, sort, tone, title, kind, role, place, desc=None):
+    e = dict(slug=slug, who="daniel", cat=cat, year=year, sort=sort, tone=tone, title=title, kind=kind, role=role, place=place)
+    if desc:
+        e["desc"] = desc
+    return e
+NEW_CARDS = [
+    _c("dance-of-fire", "music", "2026", 2026.6, "oxblood", "Dance of Fire",
+       T("EP von Mudral, erscheint bei Heidrun Records", "EP di Mudral, in uscita per Heidrun Records", "EP by Mudral, out on Heidrun Records"),
+       _PROD, T("Berlin / Alpen", "Berlino / Alpi", "Berlin / Alps")),
+    _c("midnight-zone", "music", "2026", 2026.35, "ink", "Midnight Zone", _MUDRAL, _PROD, "Berlin"),
+    _c("oseee", "music", "2026", 2026.34, "coal", "Oseee", _MUDRAL, _PROD, "Berlin"),
+    _c("larry-the-fridge", "music", "2026", 2026.33, "stone", "Larry the Fridge",
+       T("Song von Blind Apex", "Brano di Blind Apex", "Song by Blind Apex"),
+       T("Mischung", "Mix", "Mixing"), "Bozen / Bolzano"),
+    _c("dqh", "music", "2025", 2025.45, "emerald", "DQH", _MUDRAL, _PROD, "Berlin"),
+    _c("to-find-at-all", "music", "2025", 2025.44, "paper", "To Find at All", _MUDRAL, _PROD, "Berlin"),
+    _c("charcoal-dreams", "music", "2024", 2024.5, "coal", "Spülmittel – Charcoal Dreams",
+       T("Song von Spülmittel", "Brano di Spülmittel", "Song by Spülmittel"),
+       T("Schlagzeug und Percussion", "Batteria e percussioni", "Drums and percussion"), "Berlin"),
+    _c("what-could-it-be", "music", "2024", 2024.4, "stone", "What Could It Be (Outro)", _MUDRAL, _PROD, "Berlin"),
+    _c("fractures", "art", "2026", 2026.04, "coal", "Fractures Vol. 1", _LIB, T("Aufnahme und Sounddesign", "Registrazione e sound design", "Recording and sound design"), "Berlin"),
+    _c("glocken", "art", "2026", 2026.03, "oxblood", "Glocken", _LIB, T("Aufnahme und Sounddesign", "Registrazione e sound design", "Recording and sound design"), "Bozen / Bolzano"),
+    _c("furor-et-ardor", "art", "2025", 2025.4, "ink", "Furor et Ardor", _LIB, T("Aufnahme und Sounddesign", "Registrazione e sound design", "Recording and sound design"), "Berlin"),
+    _c("daydreaming", "art", "2026", 2026.02, "paper", "Daydreaming++",
+       T("Klangperformance und Multimedia-Ausstellung", "Performance sonora e mostra multimediale", "Sound performance and multimedia exhibition"),
+       T("Klangperformance", "Performance sonora", "Sound performance"), "Zimmer 48, Berlin"),
+    _c("ida", "art", "2025", 2025.35, "stone", "Ida",
+       T("Klangperformance", "Performance sonora", "Sound performance"),
+       T("Klangperformance und Tontechnik", "Performance sonora e tecnica del suono", "Sound performance and sound engineering"),
+       "Hosek Contemporary, Berlin"),
+    _c("saav-carambolage", "live", "2026", 2026.31, "ink", "SAAV @ Carambolage",
+       T("Theater", "Teatro", "Theatre"), T("Ton- und Lichttechnik", "Tecnica del suono e luci", "Sound and lighting engineering"), "Bozen / Bolzano"),
+    _c("transart", "live", "2026", 2026.3, "emerald", "Transart Festival",
+       T("Festival", "Festival", "Festival"), T("Bühne und PA", "Palco e impianto audio", "Stage and PA"), "Bozen / Bolzano"),
+    _c("mudral-parvatinight", "live", "2025", 2025.5, "oxblood", "Mudral – Debut Liveset, Parvatinight",
+       T("Elektronisches Liveset", "Live set elettronico", "Electronic live set"), T("Live-Performance", "Live performance", "Live performance"), "Berlin"),
+    _c("talkback", "app", "2026", 2026.29, "paper", "Talkback", T("App", "App", "App"), _PROD, "Bozen / Bolzano"),
+    _c("wildtrack", "app", "2026", 2026.28, "emerald", "Wildtrack", T("App", "App", "App"), _PROD, "Bozen / Bolzano"),
+    _c("understory", "app", "2026", 2026.27, "coal", "Understory", T("App", "App", "App"), _PROD, "Bozen / Bolzano"),
+]
+CATALOG.extend(NEW_CARDS)
+ORDER = [e["slug"] for e in sorted(CATALOG, key=lambda e: -e["sort"])]
