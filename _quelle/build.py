@@ -471,6 +471,7 @@ for _l in ABOUT:
     C[_l]["nav"]["catalog"] = K.LABELS[_l]["nav"]
     C[_l]["meta"]["catalog"] = K.LABELS[_l]["meta"]
     C[_l]["cat"] = K.LABELS[_l]
+    C[_l]["about"]["people"].sort(key=lambda p: p["key"] != "aaron")  # Aaron zuerst, dann Daniel
 C["de"]["meta"]["about"] = ("Über uns – Hermetic Path Sound Studio, Bozen",
     "Daniel Bovolon und Aaron Giaier: Filmton, Sounddesign, ADR und Postproduktion für Kino, Streaming und Festivals – aus Berlin zurück in Bozen.")
 C["it"]["meta"]["about"] = ("Chi siamo – Hermetic Path Sound Studio, Bolzano",

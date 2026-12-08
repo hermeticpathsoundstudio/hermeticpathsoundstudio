@@ -535,15 +535,15 @@ FAN = ["klingenthal", "wilhelm", "anything-that-moves", "subzero", "anomalia-boo
 # "The Mastermind" (Museum Mastermind?), Dokumentarfilm über Donald Trump, BTWAU, Q.Q, NovoC.,
 # S961, S633, S966, MONDE_25_SY_06, UUA_25_SY_15, Elsa.
 CREDITS_TEXT = dict(
-    de=dict(h="Aaron Giaier – German Dub Production",
+    de=dict(h="Aaron Giaier – Filmografie / German Dub Production",
             lede="Dialogschnitt, Feinschnitt und Takung für deutsche Fassungen: Kino, Streaming, Serien und Anime "
                  "aus Aarons Jahren in Berliner Synchronstudios, bevor wir Hermetic Path gegründet haben.",
             studios="Studios", count="{n} Titel", link_note="Verlinkte Titel führen zu ihrer Seite bei IMDb."),
-    it=dict(h="Aaron Giaier – German Dub Production",
+    it=dict(h="Aaron Giaier – Filmografia / German Dub Production",
             lede="Montaggio dei dialoghi, Feinschnitt e Takung per le versioni tedesche: cinema, streaming, serie e anime "
                  "dagli anni di Aaron negli studi di doppiaggio di Berlino, prima di fondare Hermetic Path.",
             studios="Studi", count="{n} titoli", link_note="I titoli con link portano alla loro pagina su IMDb."),
-    en=dict(h="Aaron Giaier – German Dub Production",
+    en=dict(h="Aaron Giaier – Filmography / German Dub Production",
             lede="Dialogue editing, fine editing (Feinschnitt) and timecode segmentation (Takung) for German versions: "
                  "cinema, streaming, series and anime from Aaron's years in Berlin dubbing studios, before we founded Hermetic Path.",
             studios="Studios", count="{n} titles", link_note="Linked titles go to their page on IMDb."),
