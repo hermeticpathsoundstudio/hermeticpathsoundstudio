@@ -557,7 +557,7 @@ CREDITS = [
         "Zari & der fliegende Asylbewerber Heinz-Bodo von Grüneberg"]),
     (T("Internationale Serien", "Serie internazionali", "International TV series"), [
         "Back to 15", "Barry", "Donde hubo fuego (High Heat)", "Etty", "Fauda",
-        "Fantasy Island", "Firefly Lane", "Gossip Girl", "Klangor", "Merlí", "Never Have I Ever", "Saving Hope",
+        "Fantasy Island", "Firefly Lane", "Gossip Girl (2021)", "Klangor", "Merlí", "Never Have I Ever", "Saving Hope",
         "The Fabulous", "The Power", "Zero"]),
     (T("Anime-Serien", "Serie anime", "Anime series"), [
         "Alya Sometimes Hides Her Feelings in Russian", "Black Clover", "Dandadan", "Dead Mount Death Play",
@@ -582,7 +582,7 @@ CREDITS = [
 
 # IMDb-Seiten der Filmografie (über Wikidata/IMDb abgeglichen, 08.12.2026).
 # Ohne Eintrag bleibt ein Titel ohne Link: Version unklar (A Long Winter, Inheritance, Fantasy Island,
-# Gossip Girl, Lupin III, Ghost in the Shell, Angry Birds, MrBeast) oder nicht gefunden (Zari).
+# Lupin III, Ghost in the Shell, Angry Birds, MrBeast) oder nicht gefunden (Zari).
 IMDB = {
     "Bring Her Back": "tt32246771", "Cat & Dog": "tt18113118", "Chopin, Chopin!": "tt33305572",
     "Four Mothers": "tt19391518", "Gloria!": "tt26757264", "La Grazia": "tt34886821", "Strange Darling": "tt22375054",
@@ -593,7 +593,7 @@ IMDB = {
     "Back to 15": "tt15301854", "Barry": "tt5348176", "Donde hubo fuego (High Heat)": "tt17641200", "Etty": "tt27237072",
     "Fauda": "tt4565380", "Firefly Lane": "tt9012876", "Klangor": "tt13513268", "Merlí": "tt4580372",
     "Never Have I Ever": "tt10062292", "Saving Hope": "tt1954804", "The Fabulous": "tt22373732", "The Power": "tt10369484",
-    "Zero": "tt10619486",
+    "Zero": "tt10619486", "Gossip Girl (2021)": "tt10653784",
     "Alya Sometimes Hides Her Feelings in Russian": "tt31131295", "Black Clover": "tt7441658", "Dandadan": "tt30217403",
     "Dead Mount Death Play": "tt27489241", "Demon Slayer: Kimetsu no Yaiba": "tt9335498", "Detective Conan": "tt0131179",
     "Don’t Toy with Me, Miss Nagatoro": "tt12635162", "Dr. Stone": "tt9679542", "Fire Force": "tt9307686",
@@ -712,7 +712,7 @@ ORDER = [e["slug"] for e in sorted(CATALOG, key=lambda e: -e["sort"])]
 # ---------------------------------------------------------------- Reihenfolge: neuestes zuerst
 # Aaron: Erscheinungsjahr der Produktion (bei Serien die letzte Staffel; Quelle Wikidata/IMDb, 08.12.2026),
 # nicht das Jahr seiner Arbeit. Titel ohne bekanntes Jahr stehen am Ende ihrer Gruppe.
-IMDB_YEARS = {"tt15527362": [2022, 2022], "tt1954804": [2017, 2012], "tt4580372": [2018, 2015], "tt6524350": [2025, 2017], "tt5348176": [2023, 2018], "tt9335498": [2022, 2019], "tt8225204": [2018, 2018], "tt3398540": [2020, 2014], "tt9012876": [2023, 2021], "tt7441658": [2021, 2017], "tt9547400": [2022, 2020], "tt10062292": [2023, 2020], "tt12343534": [2026, 2020], "tt12635162": [2023, 2021], "tt15301854": [2024, 2022], "tt10619486": [2021, 2021], "tt12211696": [2023, 2021], "tt15739134": [2023, 2023], "tt22373732": [2022, 2022], "tt21030032": [2026, 2023], "tt15219320": [2023, 2022], "tt31860621": [2024, 2024], "tt2061527": [2011, 2011], "tt30644010": [2024, 2024], "tt27489241": [2023, 2023], "tt21423786": [2026, 2023], "tt21927720": [2024, 2023], "tt29510641": [2024, 2024], "tt31514720": [2024, 2024], "tt2560078": [2023, 2023], "tt14145426": [2022, 2022], "tt11364112": [2022, 2022], "tt19724270": [2022, 2022], "tt16425284": [2023, 2023], "tt14463514": [2023, 2023], "tt23730842": [2023, 2023], "tt22375054": [2023, 2023], "tt31474158": [2024, 2024], "tt14088510": [2024, 2024], "tt18113118": [2024, 2024], "tt26757264": [2024, 2024], "tt19391518": [2026, 2024], "tt28319139": [2025, 2024], "tt28671146": [2024, 2024], "tt28523931": [2024, 2024], "tt15041836": [2024, 2024], "tt32246771": [2025, 2025], "tt33305572": [2026, 2025], "tt35444710": [2025, 2025], "tt27847051": [2026, 2025], "tt34886821": [2026, 2026], "tt0131179": [2025, 1996], "tt4565380": [2023, 2015], "tt6581428": [2014, 2014], "tt9679542": [2025, 2019], "tt9529546": [2025, 2019], "tt5607616": [2024, 2016], "tt9307686": [2025, 2019], "tt13513268": [2021, 2021], "tt10369484": [2023, 2023], "tt17641200": [2022, 2022], "tt22013036": [2023, 2023], "tt31131295": [2024, 2024], "tt27484853": [2023, 2023], "tt30217403": [2025, 2024], "tt27237072": [2025, 2025]}
+IMDB_YEARS = {"tt10653784": [2023, 2021], "tt15527362": [2022, 2022], "tt1954804": [2017, 2012], "tt4580372": [2018, 2015], "tt6524350": [2025, 2017], "tt5348176": [2023, 2018], "tt9335498": [2022, 2019], "tt8225204": [2018, 2018], "tt3398540": [2020, 2014], "tt9012876": [2023, 2021], "tt7441658": [2021, 2017], "tt9547400": [2022, 2020], "tt10062292": [2023, 2020], "tt12343534": [2026, 2020], "tt12635162": [2023, 2021], "tt15301854": [2024, 2022], "tt10619486": [2021, 2021], "tt12211696": [2023, 2021], "tt15739134": [2023, 2023], "tt22373732": [2022, 2022], "tt21030032": [2026, 2023], "tt15219320": [2023, 2022], "tt31860621": [2024, 2024], "tt2061527": [2011, 2011], "tt30644010": [2024, 2024], "tt27489241": [2023, 2023], "tt21423786": [2026, 2023], "tt21927720": [2024, 2023], "tt29510641": [2024, 2024], "tt31514720": [2024, 2024], "tt2560078": [2023, 2023], "tt14145426": [2022, 2022], "tt11364112": [2022, 2022], "tt19724270": [2022, 2022], "tt16425284": [2023, 2023], "tt14463514": [2023, 2023], "tt23730842": [2023, 2023], "tt22375054": [2023, 2023], "tt31474158": [2024, 2024], "tt14088510": [2024, 2024], "tt18113118": [2024, 2024], "tt26757264": [2024, 2024], "tt19391518": [2026, 2024], "tt28319139": [2025, 2024], "tt28671146": [2024, 2024], "tt28523931": [2024, 2024], "tt15041836": [2024, 2024], "tt32246771": [2025, 2025], "tt33305572": [2026, 2025], "tt35444710": [2025, 2025], "tt27847051": [2026, 2025], "tt34886821": [2026, 2026], "tt0131179": [2025, 1996], "tt4565380": [2023, 2015], "tt6581428": [2014, 2014], "tt9679542": [2025, 2019], "tt9529546": [2025, 2019], "tt5607616": [2024, 2016], "tt9307686": [2025, 2019], "tt13513268": [2021, 2021], "tt10369484": [2023, 2023], "tt17641200": [2022, 2022], "tt22013036": [2023, 2023], "tt31131295": [2024, 2024], "tt27484853": [2023, 2023], "tt30217403": [2025, 2024], "tt27237072": [2025, 2025]}
 def _aaron_key(t):
     y = IMDB_YEARS.get(IMDB.get(t), (0, 0))
     return (-y[0], -y[1], t.lower())
