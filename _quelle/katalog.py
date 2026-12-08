@@ -534,15 +534,15 @@ CREDITS_TEXT = dict(
     de=dict(h="Aaron Giaier – Filmografie",
             lede="Dialogschnitt, Feinschnitt und Takung für deutsche Fassungen: Kino, Streaming, Serien und Anime "
                  "aus Aarons Jahren in Berliner Synchronstudios, bevor wir Hermetic Path gegründet haben.",
-            studios="Studios", count="{n} Titel", link_note="Unterstrichene Titel haben eine eigene Karte im Katalog."),
+            studios="Studios", count="{n} Titel", link_note="Grün unterstrichene Titel öffnen ihre Karte im Katalog, die übrigen verlinkten Titel führen zu IMDb."),
     it=dict(h="Aaron Giaier – Filmografia",
             lede="Montaggio dei dialoghi, Feinschnitt e Takung per le versioni tedesche: cinema, streaming, serie e anime "
                  "dagli anni di Aaron negli studi di doppiaggio di Berlino, prima di fondare Hermetic Path.",
-            studios="Studi", count="{n} titoli", link_note="I titoli sottolineati hanno una scheda nel catalogo."),
+            studios="Studi", count="{n} titoli", link_note="I titoli sottolineati in verde aprono la loro scheda nel catalogo, gli altri titoli con link portano a IMDb."),
     en=dict(h="Aaron Giaier – Filmography",
             lede="Dialogue editing, fine editing (Feinschnitt) and timecode segmentation (Takung) for German versions: "
                  "cinema, streaming, series and anime from Aaron's years in Berlin dubbing studios, before we founded Hermetic Path.",
-            studios="Studios", count="{n} titles", link_note="Underlined titles have their own card in the catalogue."),
+            studios="Studios", count="{n} titles", link_note="Titles underlined in green open their card in the catalogue; the other linked titles go to IMDb."),
 )
 CREDITS_STUDIOS = "TV Synchron, Oxygen Sound Studio, VSI Group, K13, RRP Media"
 CREDITS = [
@@ -575,3 +575,34 @@ CREDITS = [
         "Angry Birds", "Beavis and Butt-Head", "Big Mouth", "Big Tree City", "Booba", "Princess Power", "Sharkdog"]),
     (T("Digitale Unterhaltung", "Intrattenimento digitale", "Digital entertainment"), ["MrBeast"]),
 ]
+
+# IMDb-Seiten der Filmografie (über Wikidata/IMDb abgeglichen, 08.12.2026).
+# Ohne Eintrag bleibt ein Titel ohne Link: Version unklar (A Long Winter, Inheritance, Fantasy Island,
+# Gossip Girl, Lupin III, Ghost in the Shell, Angry Birds, Beavis and Butt-Head, MrBeast) oder nicht gefunden (Zari).
+IMDB = {
+    "Bring Her Back": "tt32246771", "Cat & Dog": "tt18113118", "Chopin, Chopin!": "tt33305572",
+    "Four Mothers": "tt19391518", "Gloria!": "tt26757264", "La Grazia": "tt34886821", "Strange Darling": "tt22375054",
+    "Tarot": "tt14088510", "The Secret Agent": "tt27847051", "Transamazonia": "tt28523931", "Werewolves": "tt15041836",
+    "Wild Diamond": "tt28319139",
+    "Beauty": "tt11364112", "Boston Strangler": "tt2560078", "Eres tú (Love at First Kiss)": "tt14463514",
+    "Mixed by Erry": "tt16425284", "Night at the Kindergarten": "tt19724270",
+    "Back to 15": "tt15301854", "Barry": "tt5348176", "Donde hubo fuego (High Heat)": "tt17641200", "Etty": "tt27237072",
+    "Fauda": "tt4565380", "Firefly Lane": "tt9012876", "Klangor": "tt13513268", "Merlí": "tt4580372",
+    "Never Have I Ever": "tt10062292", "Saving Hope": "tt1954804", "The Fabulous": "tt22373732", "The Power": "tt10369484",
+    "Zero": "tt10619486",
+    "Alya Sometimes Hides Her Feelings in Russian": "tt31131295", "Black Clover": "tt7441658", "Dandadan": "tt30217403",
+    "Dead Mount Death Play": "tt27489241", "Demon Slayer: Kimetsu no Yaiba": "tt9335498", "Detective Conan": "tt0131179",
+    "Don’t Toy with Me, Miss Nagatoro": "tt12635162", "Dr. Stone": "tt9679542", "Fire Force": "tt9307686",
+    "Gamera: Rebirth": "tt23730842", "Gods’ Games We Play": "tt31860621", "Golden Kamuy": "tt8225204",
+    "Haikyu!!": "tt3398540", "Jujutsu Kaisen": "tt12343534", "Magia Record: Puella Magi Madoka Magica Side Story": "tt9547400",
+    "Metallic Rouge": "tt29510641", "Oshi no Ko": "tt21030032", "Re:Monster": "tt31514720",
+    "Re:Zero – Starting Life in Another World": "tt5607616", "The Dangers in My Heart": "tt21423786",
+    "The Demon Sword Master of Excalibur Academy": "tt15739134", "The Rising of the Shield Hero": "tt9529546",
+    "The Weakest Tamer Began a Journey to Pick Up Trash": "tt30644010", "Tiger & Bunny": "tt2061527",
+    "Uncle from Another World": "tt15219320", "Undead Unluck": "tt21927720",
+    "Why Raeliana Ended Up at the Duke’s Mansion": "tt27484853",
+    "Blue Lock: The Movie – Episode Nagi": "tt28671146", "Detective Conan: The Million-dollar Pentagram": "tt31474158",
+    "Detective Conan: One-eyed Flashback": "tt35444710",
+    "Big Mouth": "tt6524350", "Big Tree City": "tt15527362", "Booba": "tt6581428", "Princess Power": "tt22013036",
+    "Sharkdog": "tt12211696",
+}

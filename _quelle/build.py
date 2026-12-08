@@ -986,10 +986,14 @@ def credits_index(x):
     for label, titles in K.CREDITS:
         lis = []
         for t in titles:
+            name = t[0] if isinstance(t, tuple) else t
             if isinstance(t, tuple):
-                lis.append('<li><a href="%s" data-k="%s">%s</a></li>' % (x.u("catalog", anchor="k-" + t[1]), t[1], esc(t[0])))
+                lis.append('<li><a href="%s" data-k="%s">%s</a></li>' % (x.u("catalog", anchor="k-" + t[1]), t[1], esc(name)))
+            elif name in K.IMDB:
+                lis.append('<li><a class="ext" href="https://www.imdb.com/title/%s/" target="_blank" rel="noopener">%s</a></li>'
+                           % (K.IMDB[name], esc(name)))
             else:
-                lis.append('<li>%s</li>' % esc(t))
+                lis.append('<li>%s</li>' % esc(name))
         groups.append('<div class="cr-g"><h3>%s <span>%d</span></h3><ul>%s</ul></div>'
                       % (esc(tx(label, lang)), len(titles), "".join(lis)))
     return f'''<div class="credits" id="filmografie"><div class="wrap">

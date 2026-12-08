@@ -461,3 +461,5 @@ html.dlg-lock{overflow:hidden}
 .cr-g a{color:var(--white);text-decoration:underline;text-decoration-color:var(--em-bright);text-underline-offset:.22em;text-decoration-thickness:1px}
 .cr-g a:hover{text-decoration-thickness:2px}
 @media (max-width:820px){.cr-head{grid-template-columns:1fr}.cr-head .h2{grid-row:auto}}
+.cr-g a.ext{color:var(--stone-200);text-decoration-color:var(--stone-700)}
+.cr-g a.ext:hover{color:var(--white);text-decoration-color:var(--stone-400);text-decoration-thickness:1px}
