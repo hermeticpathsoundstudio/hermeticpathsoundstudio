@@ -29,8 +29,7 @@ Struttura
 Email e Partita IVA
   L'email è in studio-config.js (hermeticpathsoundstudio@gmail.com).
   Le partite IVA nel footer di tutte le pagine sono in _quelle/build.py, lista VAT
-  (ora: Daniel Bovolon, IT03362660213). Per Aaron va inserita solo una USt-IdNr. (DE + 9 cifre),
-  mai la Steuernummer.
+  (ora: Daniel Bovolon, P. IVA; Aaron Giaier, Steuernummer tedesca).
 
 Aggiungere uno speaker
   a) Foto  -> speakers/foto/nome-cognome.jpg  (verticale 4:5, circa 800x1000 px)
@@ -61,8 +60,7 @@ DEUTSCH
 
 E-Mail und Steuernummern
   E-Mail steht in studio-config.js. Die Steuernummern in der Fußzeile stehen in
-  _quelle/build.py, Liste VAT (Daniel: P. IVA IT03362660213). Für Aaron nur eine
-  USt-IdNr. (DE + 9 Ziffern) eintragen, nie die Steuernummer.
+  _quelle/build.py, Liste VAT (Daniel: P. IVA; Aaron: deutsche Steuernummer).
 
 Katalog
   Alle Arbeiten stehen in _quelle/katalog.py, Aarons Filmografie in der Liste CREDITS. Ein echtes Bild (Standbild oder Plakat, mit

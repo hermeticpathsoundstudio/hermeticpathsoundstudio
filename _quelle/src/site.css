@@ -463,3 +463,5 @@ html.dlg-lock{overflow:hidden}
 @media (max-width:820px){.cr-head{grid-template-columns:1fr}.cr-head .h2{grid-row:auto}}
 .cr-g a.ext{color:var(--stone-200);text-decoration-color:var(--stone-700)}
 .cr-g a.ext:hover{color:var(--white);text-decoration-color:var(--stone-400);text-decoration-thickness:1px}
+.foot-vat > span:not(.sep){white-space:nowrap}
+@media (max-width:760px){.foot-vat{display:flex;flex-direction:column;gap:2px}.foot-vat .sep{display:none}}

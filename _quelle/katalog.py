@@ -572,13 +572,13 @@ CREDITS = [
         "Beauty", "Boston Strangler", "Eres tú (Love at First Kiss)", "Inheritance", "Mixed by Erry",
         "Night at the Kindergarten"]),
     (T("Internationale Animation", "Animazione internazionale", "International animation"), [
-        "Angry Birds", "Beavis and Butt-Head", "Big Mouth", "Big Tree City", "Booba", "Princess Power", "Sharkdog"]),
+        "Angry Birds", "Beavis and Butt-Head Do the Universe", "Big Mouth", "Big Tree City", "Booba", "Princess Power", "Sharkdog"]),
     (T("Digitale Unterhaltung", "Intrattenimento digitale", "Digital entertainment"), ["MrBeast"]),
 ]
 
 # IMDb-Seiten der Filmografie (über Wikidata/IMDb abgeglichen, 08.12.2026).
 # Ohne Eintrag bleibt ein Titel ohne Link: Version unklar (A Long Winter, Inheritance, Fantasy Island,
-# Gossip Girl, Lupin III, Ghost in the Shell, Angry Birds, Beavis and Butt-Head, MrBeast) oder nicht gefunden (Zari).
+# Gossip Girl, Lupin III, Ghost in the Shell, Angry Birds, MrBeast) oder nicht gefunden (Zari).
 IMDB = {
     "Bring Her Back": "tt32246771", "Cat & Dog": "tt18113118", "Chopin, Chopin!": "tt33305572",
     "Four Mothers": "tt19391518", "Gloria!": "tt26757264", "La Grazia": "tt34886821", "Strange Darling": "tt22375054",
@@ -603,6 +603,6 @@ IMDB = {
     "Why Raeliana Ended Up at the Duke’s Mansion": "tt27484853",
     "Blue Lock: The Movie – Episode Nagi": "tt28671146", "Detective Conan: The Million-dollar Pentagram": "tt31474158",
     "Detective Conan: One-eyed Flashback": "tt35444710",
-    "Big Mouth": "tt6524350", "Big Tree City": "tt15527362", "Booba": "tt6581428", "Princess Power": "tt22013036",
+    "Beavis and Butt-Head Do the Universe": "tt14145426", "Big Mouth": "tt6524350", "Big Tree City": "tt15527362", "Booba": "tt6581428", "Princess Power": "tt22013036",
     "Sharkdog": "tt12211696",
 }

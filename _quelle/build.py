@@ -559,9 +559,10 @@ def closing(x):
 
 
 # Steuernummern in der Fußzeile, auf allen Seiten.
-# Aaron: nur eine USt-IdNr. (DE + 9 Ziffern) eintragen, nie die Steuernummer.
+# Aaron: deutsche Steuernummer (auf Wunsch von Daniel, 08.12.2026).
 VAT = [
-    ("Daniel Bovolon", dict(it="P. IVA", de="MwSt.-Nr.", en="VAT no."), "IT03362660213"),
+    ("Daniel Bovolon", dict(it="P. IVA", de="P. IVA", en="P. IVA"), "IT03362660213"),
+    ("Aaron Giaier", dict(it="Steuernummer (DE)", de="Steuernr.", en="German tax no."), "14/307/04907"),
 ]
 
 
