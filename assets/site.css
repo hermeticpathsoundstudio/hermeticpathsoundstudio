@@ -450,7 +450,10 @@ html.dlg-lock{overflow:hidden}
 .foot-vat .sep{color:var(--stone-700)}
 
 /* ---------- Katalog: Filmografie Aaron ---------- */
-.credits{margin-top:clamp(72px,9vw,128px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--line-dark)}
+.credits + .credits,.cards-block{margin-top:clamp(72px,9vw,128px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--line-dark)}
+.cards-h{margin-bottom:clamp(20px,2.5vw,32px)}
+.cr-g li .cr-r{display:block;color:var(--stone-500);font-size:.85rem;line-height:1.35;margin-top:2px}
+.cr-daniel .cr-g li{padding:6px 0}
 .cr-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .cr-head .h2{grid-row:span 2}
 .cr-lede{color:var(--stone-300);max-width:60ch}

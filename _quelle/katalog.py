@@ -33,7 +33,7 @@ WATCH = T("Ansehen", "Guarda", "Watch")
 TRAILER = T("Trailer ansehen", "Guarda il trailer", "Watch the trailer")
 LISTEN = T("Anhören", "Ascolta", "Listen")
 
-CATALOG = [
+_ALL_ENTRIES = [
     # ------------------------------------------------------------ Film und Serie
     dict(
         slug="la-grazia", who="aaron", cat="film", year="2025", sort=2025.9, tone="oxblood",
@@ -470,14 +470,18 @@ CATALOG = [
         links=[(T("Cycling '74"), "https://cycling74.com/projects/the-patchokrog")],
     ),
 ]
+# Seit 08.12.2026: Film- und Serienarbeiten stehen nur noch in den Filmografien (CREDITS, DANIEL_CREDITS).
+# Ihre ausführlichen Karten liegen in ARCHIV_FILM und werden nicht mehr gezeigt.
+CATALOG = [e for e in _ALL_ENTRIES if e["cat"] != "film"]
+ARCHIV_FILM = [e for e in _ALL_ENTRIES if e["cat"] == "film"]
 
 
 LABELS = dict(
-    de=dict(nav="Katalog", h="Katalog",
+    de=dict(nav="Katalog", h="Katalog", cards_h="Musik und Klangkunst", sum="{f} Film- und Serientitel in zwei Filmografien, dazu {n} Arbeiten aus Musik und Klangkunst",
             lede="Filme, Serien, Aufnahmen und Klangarbeiten, an denen wir gearbeitet haben – vom Set in Südtirol bis zur Premiere in Venedig.",
             meta=("Katalog – Hermetic Path Sound Studio, Bozen",
                   "Arbeiten von Daniel Bovolon und Aaron Giaier: Filmton, Sounddesign, Mischung, deutsche Fassungen, Musik und Klangkunst."),
-            cats=dict(all="Alles", film="Film und Serie", music="Musik und Aufnahme", art="Klangkunst"),
+            cats=dict(all="Alles", music="Musik und Aufnahme", art="Klangkunst"),
             whos=dict(all="Beide", daniel="Daniel", aaron="Aaron"),
             cat_label="Bereich", who_label="Person",
             count="{n} Arbeiten", count1="1 Arbeit",
@@ -486,11 +490,11 @@ LABELS = dict(
             prev="Vorherige Arbeit", next="Nächste Arbeit", close="Schließen", open="Details zu",
             home_h="Ausgewählte Arbeiten", home_link="Zum Katalog",
             note="Bilder: Standbilder und Cover aus den Projekten; wo noch keines vorliegt, ein Cover in unserer Handschrift."),
-    it=dict(nav="Catalogo", h="Catalogo",
+    it=dict(nav="Catalogo", h="Catalogo", cards_h="Musica e arte sonora", sum="{f} titoli di cinema e serie in due filmografie, più {n} lavori di musica e arte sonora",
             lede="Film, serie, registrazioni e lavori sonori a cui abbiamo lavorato: dal set in Alto Adige alla prima a Venezia.",
             meta=("Catalogo – Hermetic Path Sound Studio, Bolzano",
                   "Lavori di Daniel Bovolon e Aaron Giaier: suono per il cinema, sound design, mix, versioni tedesche, musica e arte sonora."),
-            cats=dict(all="Tutto", film="Film e serie", music="Musica e registrazione", art="Arte sonora"),
+            cats=dict(all="Tutto", music="Musica e registrazione", art="Arte sonora"),
             whos=dict(all="Entrambi", daniel="Daniel", aaron="Aaron"),
             cat_label="Ambito", who_label="Persona",
             count="{n} lavori", count1="1 lavoro",
@@ -499,11 +503,11 @@ LABELS = dict(
             prev="Lavoro precedente", next="Lavoro successivo", close="Chiudi", open="Dettagli su",
             home_h="Lavori scelti", home_link="Vai al catalogo",
             note="Immagini: fotogrammi e copertine dai progetti; dove non c'è ancora un'immagine, una copertina disegnata da noi."),
-    en=dict(nav="Catalogue", h="Catalogue",
+    en=dict(nav="Catalogue", h="Catalogue", cards_h="Music and sound art", sum="{f} film and series titles in two filmographies, plus {n} works in music and sound art",
             lede="Films, series, recordings and sound works we have worked on – from the set in South Tyrol to the premiere in Venice.",
             meta=("Catalogue – Hermetic Path Sound Studio, Bolzano",
                   "Work by Daniel Bovolon and Aaron Giaier: film sound, sound design, mixing, German versions, music and sound art."),
-            cats=dict(all="Everything", film="Film and series", music="Music and recording", art="Sound art"),
+            cats=dict(all="Everything", music="Music and recording", art="Sound art"),
             whos=dict(all="Both", daniel="Daniel", aaron="Aaron"),
             cat_label="Field", who_label="Person",
             count="{n} works", count1="1 work",
@@ -514,7 +518,7 @@ LABELS = dict(
             note="Images: stills and covers from the projects; where none is available yet, a cover in our own hand."),
 )
 
-HOME_PICKS = ["la-grazia", "tshegl", "fest", "threading-pasts"]
+HOME_PICKS = ["anything-that-moves", "klingenthal", "anomalia-boom-2018", "exira-string-quartet"]
 
 # Reihenfolge im Katalog (kuratiert, nicht nur nach Jahr). Neue Einträge hier einreihen;
 # was hier fehlt, kommt ans Ende.
@@ -524,7 +528,7 @@ ORDER = ["la-grazia", "tshegl", "fest", "detektiv-conan-film-28", "threading-pas
          "born-to-live-in-berlin", "streaming", "vorspuelung", "ido", "out-of-the-nest", "ennead", "analog", "patchokrog",
          "subzero", "anomalia"]
 
-FAN = ["klingenthal", "tshegl", "anything-that-moves", "fest", "la-grazia"]
+FAN = ["klingenthal", "wilhelm", "anything-that-moves", "subzero", "anomalia-boom-2018"]
 
 # ---------------------------------------------------------------- Aaron: Filmografie (Liste von Aaron, 08.12.2026)
 # Titel mit Karte im Katalog verlinken auf diese (slug). Noch offen und deshalb nicht veröffentlicht:
@@ -534,30 +538,30 @@ CREDITS_TEXT = dict(
     de=dict(h="Aaron Giaier – Filmografie",
             lede="Dialogschnitt, Feinschnitt und Takung für deutsche Fassungen: Kino, Streaming, Serien und Anime "
                  "aus Aarons Jahren in Berliner Synchronstudios, bevor wir Hermetic Path gegründet haben.",
-            studios="Studios", count="{n} Titel", link_note="Grün unterstrichene Titel öffnen ihre Karte im Katalog, die übrigen verlinkten Titel führen zu IMDb."),
+            studios="Studios", count="{n} Titel", link_note="Verlinkte Titel führen zu ihrer Seite bei IMDb."),
     it=dict(h="Aaron Giaier – Filmografia",
             lede="Montaggio dei dialoghi, Feinschnitt e Takung per le versioni tedesche: cinema, streaming, serie e anime "
                  "dagli anni di Aaron negli studi di doppiaggio di Berlino, prima di fondare Hermetic Path.",
-            studios="Studi", count="{n} titoli", link_note="I titoli sottolineati in verde aprono la loro scheda nel catalogo, gli altri titoli con link portano a IMDb."),
+            studios="Studi", count="{n} titoli", link_note="I titoli con link portano alla loro pagina su IMDb."),
     en=dict(h="Aaron Giaier – Filmography",
             lede="Dialogue editing, fine editing (Feinschnitt) and timecode segmentation (Takung) for German versions: "
                  "cinema, streaming, series and anime from Aaron's years in Berlin dubbing studios, before we founded Hermetic Path.",
-            studios="Studios", count="{n} titles", link_note="Titles underlined in green open their card in the catalogue; the other linked titles go to IMDb."),
+            studios="Studios", count="{n} titles", link_note="Linked titles go to their page on IMDb."),
 )
 CREDITS_STUDIOS = "TV Synchron, Oxygen Sound Studio, VSI Group, K13, RRP Media"
 CREDITS = [
     (T("Kinofilme", "Film per il cinema", "Theatrical feature films"), [
-        "A Long Winter", ("Bring Her Back", "bring-her-back"), "Cat & Dog", "Chopin, Chopin!", "Four Mothers",
-        "Gloria!", ("La Grazia", "la-grazia"), "Strange Darling", ("Tarot", "tarot"), "The Secret Agent",
+        "A Long Winter", "Bring Her Back", "Cat & Dog", "Chopin, Chopin!", "Four Mothers",
+        "Gloria!", "La Grazia", "Strange Darling", "Tarot", "The Secret Agent",
         "Transamazonia", "Werewolves", "Wild Diamond",
         "Zari & der fliegende Asylbewerber Heinz-Bodo von Grüneberg"]),
     (T("Internationale Serien", "Serie internazionali", "International TV series"), [
-        "Back to 15", "Barry", ("Donde hubo fuego (High Heat)", "gluehendes-feuer"), "Etty", "Fauda",
+        "Back to 15", "Barry", "Donde hubo fuego (High Heat)", "Etty", "Fauda",
         "Fantasy Island", "Firefly Lane", "Gossip Girl", "Klangor", "Merlí", "Never Have I Ever", "Saving Hope",
         "The Fabulous", "The Power", "Zero"]),
     (T("Anime-Serien", "Serie anime", "Anime series"), [
         "Alya Sometimes Hides Her Feelings in Russian", "Black Clover", "Dandadan", "Dead Mount Death Play",
-        "Demon Slayer: Kimetsu no Yaiba", ("Detective Conan", "detektiv-conan"),
+        "Demon Slayer: Kimetsu no Yaiba", "Detective Conan",
         "Don’t Toy with Me, Miss Nagatoro", "Dr. Stone", "Fire Force", "Gamera: Rebirth", "Ghost in the Shell",
         "Gods’ Games We Play", "Golden Kamuy", "Haikyu!!", "Jujutsu Kaisen", "Lupin III",
         "Magia Record: Puella Magi Madoka Magica Side Story", "Metallic Rouge", "Oshi no Ko", "Re:Monster",
@@ -567,7 +571,7 @@ CREDITS = [
         "Undead Unluck", "Why Raeliana Ended Up at the Duke’s Mansion"]),
     (T("Anime-Kinofilme", "Film anime", "Anime feature films"), [
         "Blue Lock: The Movie – Episode Nagi", "Detective Conan: The Million-dollar Pentagram",
-        ("Detective Conan: One-eyed Flashback", "detektiv-conan-film-28")]),
+        "Detective Conan: One-eyed Flashback"]),
     (T("Streaming-Filme", "Film per lo streaming", "Streaming feature films"), [
         "Beauty", "Boston Strangler", "Eres tú (Love at First Kiss)", "Inheritance", "Mixed by Erry",
         "Night at the Kindergarten"]),
@@ -606,3 +610,34 @@ IMDB = {
     "Beavis and Butt-Head Do the Universe": "tt14145426", "Big Mouth": "tt6524350", "Big Tree City": "tt15527362", "Booba": "tt6581428", "Princess Power": "tt22013036",
     "Sharkdog": "tt12211696",
 }
+
+
+# ---------------------------------------------------------------- Daniel: Filmografie (aus den früheren Film-Karten)
+DANIEL_TEXT = dict(
+    de=dict(h="Daniel Bovolon – Filmografie",
+            lede="Originalton am Set, Sounddesign, Mischung und Supervision für Dokumentar-, Kurz- und Werbefilme, "
+                 "zwischen Berlin und Südtirol.",
+            studios="Orte", count="{n} Titel", link_note="Verlinkte Titel führen zum Film oder zu seinen Credits."),
+    it=dict(h="Daniel Bovolon – Filmografia",
+            lede="Presa diretta sul set, sound design, mix e supervisione per documentari, cortometraggi e spot, "
+                 "tra Berlino e l'Alto Adige.",
+            studios="Luoghi", count="{n} titoli", link_note="I titoli con link portano al film o ai suoi crediti."),
+    en=dict(h="Daniel Bovolon – Filmography",
+            lede="Production sound, sound design, mixing and supervision for documentaries, short films and commercials, "
+                 "between Berlin and South Tyrol.",
+            studios="Places", count="{n} titles", link_note="Linked titles go to the film or its credits."),
+)
+DANIEL_PLACES = "Berlin, Bozen / Bolzano"
+_D = {e["slug"]: e for e in ARCHIV_FILM}
+_DLINK = {"tshegl": "https://vimeo.com/1070281135", "wolfhaus": "https://vimeo.com/1063071817",
+          "out-of-the-nest": "https://www.crew-united.com/de/Out-of-the-Nest__351577.html",
+          "analog": "https://www.youtube.com/watch?v=QZfO0MFYk0E"}
+def _d(slug):
+    e = _D[slug]
+    return dict(t=e["title"], y=e["year"], role=e["role"], url=_DLINK.get(slug))
+DANIEL_CREDITS = [
+    (T("Dokumentarfilme", "Documentari", "Documentaries"), [_d("threading-pasts"), _d("born-to-live-in-berlin"), _d("tshegl")]),
+    (T("Kurz- und Spielfilme", "Cortometraggi e film", "Short and feature films"),
+     [_d("one-square"), _d("ido"), _d("analog"), _d("dormiveglia"), _d("out-of-the-nest"), _d("fest")]),
+    (T("Werbung", "Pubblicità", "Commercials"), [_d("wolfhaus")]),
+]

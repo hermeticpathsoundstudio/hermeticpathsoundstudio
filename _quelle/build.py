@@ -950,11 +950,15 @@ def page_catalog(x):
 <section class="page-head dark cat-head"><div class="cat-fan" aria-hidden="true">{fan}</div><div class="wrap">
   <h1 class="h1">{L["h"]}</h1>
   <p class="lede">{L["lede"]}</p>
-  <p class="cat-sum">{count}, {min(years)}&ndash;{max(years)}</p>
+  <p class="cat-sum">{L["sum"].format(f=film_count(), n=len(items))}</p>
 </div>
 {trace_svg(x.page)}</section>
 
 <section class="section dark cat" data-count="{esc(L["count"])}" data-count1="{esc(L["count1"])}"><div class="wrap">
+  {filmography(x, "aaron")}
+  {filmography(x, "daniel")}
+  <div class="cards-block" id="arbeiten">
+  <h2 class="h2 cards-h">{L["cards_h"]}</h2>
   <div class="cat-bar">
     <div class="seg" role="group" aria-label="{L["cat_label"]}">{segs_cat}</div>
     <div class="seg seg-who" role="group" aria-label="{L["who_label"]}">{segs_who}</div>
@@ -962,8 +966,8 @@ def page_catalog(x):
   </div>
   <ul class="crate">{"".join(recs)}</ul>
   <p class="cat-note">{L["note"]}</p>
+  </div>
 </div>
-{credits_index(x)}
 <dialog class="cat-dlg" aria-label="{L["h"]}">
   <div class="dlg-bar">
     <button type="button" class="dlg-prev" aria-label="{L["prev"]}">{ARROW}</button>
@@ -980,32 +984,42 @@ def page_catalog(x):
 '''
 
 
-def credits_index(x):
-    lang, T_ = x.lang, K.CREDITS_TEXT[x.lang]
-    n = sum(len(t) for _, t in K.CREDITS)
+def filmography(x, who):
+    lang = x.lang
+    if who == "aaron":
+        T_, groups_src, meta_names = K.CREDITS_TEXT[lang], K.CREDITS, K.CREDITS_STUDIOS
+    else:
+        T_, groups_src, meta_names = K.DANIEL_TEXT[lang], K.DANIEL_CREDITS, K.DANIEL_PLACES
+    n = sum(len(t) for _, t in groups_src)
     groups = []
-    for label, titles in K.CREDITS:
+    for label, titles in groups_src:
         lis = []
         for t in titles:
-            name = t[0] if isinstance(t, tuple) else t
-            if isinstance(t, tuple):
-                lis.append('<li><a href="%s" data-k="%s">%s</a></li>' % (x.u("catalog", anchor="k-" + t[1]), t[1], esc(name)))
-            elif name in K.IMDB:
-                lis.append('<li><a class="ext" href="https://www.imdb.com/title/%s/" target="_blank" rel="noopener">%s</a></li>'
-                           % (K.IMDB[name], esc(name)))
+            if isinstance(t, dict):
+                name, url = t["t"], t.get("url")
+                sub = '<span class="cr-r">%s, %s</span>' % (esc(t["y"]), esc(tx(t["role"], lang)))
             else:
-                lis.append('<li>%s</li>' % esc(name))
+                name, sub = t, ""
+                url = "https://www.imdb.com/title/%s/" % K.IMDB[t] if t in K.IMDB else None
+            if url:
+                lis.append('<li><a class="ext" href="%s" target="_blank" rel="noopener">%s</a>%s</li>' % (esc(url), esc(name), sub))
+            else:
+                lis.append('<li><span class="cr-n">%s</span>%s</li>' % (esc(name), sub))
         groups.append('<div class="cr-g"><h3>%s <span>%d</span></h3><ul>%s</ul></div>'
                       % (esc(tx(label, lang)), len(titles), "".join(lis)))
-    return f'''<div class="credits" id="filmografie"><div class="wrap">
+    return f'''<div class="credits cr-{who}" id="filmografie-{who}">
   <div class="cr-head">
     <h2 class="h2">{T_["h"]}</h2>
     <p class="cr-lede">{T_["lede"]}</p>
-    <p class="cr-meta">{T_["count"].format(n=n)}. {T_["studios"]}: {K.CREDITS_STUDIOS}</p>
+    <p class="cr-meta">{T_["count"].format(n=n)}. {T_["studios"]}: {meta_names}</p>
   </div>
   <div class="cr-cols">{"".join(groups)}</div>
   <p class="cat-note">{T_["link_note"]}</p>
-</div></div>'''
+</div>'''
+
+
+def film_count():
+    return sum(len(t) for _, t in K.CREDITS) + sum(len(t) for _, t in K.DANIEL_CREDITS)
 
 
 def home_picks(x):
