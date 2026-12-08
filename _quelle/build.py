@@ -558,6 +558,20 @@ def closing(x):
 </div></section>'''
 
 
+# Steuernummern in der Fußzeile, auf allen Seiten.
+# Aaron: nur eine USt-IdNr. (DE + 9 Ziffern) eintragen, nie die Steuernummer.
+VAT = [
+    ("Daniel Bovolon", dict(it="P. IVA", de="MwSt.-Nr.", en="VAT no."), "IT03362660213"),
+]
+
+
+def vat_line(x):
+    if not VAT:
+        return ""
+    return '<span class="foot-vat">%s</span>' % '<span class="sep" aria-hidden="true"> / </span>'.join(
+        '<span>%s, %s %s</span>' % (n, lab[x.lang], num) for n, lab, num in VAT)
+
+
 def footer(x):
     c = x.c
     f = c["foot"]
@@ -578,7 +592,7 @@ def footer(x):
       <li>{c["contact"]["langs_v"]}</li>
     </ul></div>
   </div>
-  <div class="foot-base"><span>© {YEAR} Hermetic Path Sound Studio <span data-vat></span></span><span class="foot-langs">{langs}</span></div>
+  <div class="foot-base"><span>© {YEAR} Hermetic Path Sound Studio</span>{vat_line(x)}<span class="foot-langs">{langs}</span></div>
 </div></footer>'''
 
 
@@ -948,6 +962,7 @@ def page_catalog(x):
   <ul class="crate">{"".join(recs)}</ul>
   <p class="cat-note">{L["note"]}</p>
 </div>
+{credits_index(x)}
 <dialog class="cat-dlg" aria-label="{L["h"]}">
   <div class="dlg-bar">
     <button type="button" class="dlg-prev" aria-label="{L["prev"]}">{ARROW}</button>
@@ -962,6 +977,30 @@ def page_catalog(x):
 </dialog>
 </section>
 '''
+
+
+def credits_index(x):
+    lang, T_ = x.lang, K.CREDITS_TEXT[x.lang]
+    n = sum(len(t) for _, t in K.CREDITS)
+    groups = []
+    for label, titles in K.CREDITS:
+        lis = []
+        for t in titles:
+            if isinstance(t, tuple):
+                lis.append('<li><a href="%s" data-k="%s">%s</a></li>' % (x.u("catalog", anchor="k-" + t[1]), t[1], esc(t[0])))
+            else:
+                lis.append('<li>%s</li>' % esc(t))
+        groups.append('<div class="cr-g"><h3>%s <span>%d</span></h3><ul>%s</ul></div>'
+                      % (esc(tx(label, lang)), len(titles), "".join(lis)))
+    return f'''<div class="credits" id="filmografie"><div class="wrap">
+  <div class="cr-head">
+    <h2 class="h2">{T_["h"]}</h2>
+    <p class="cr-lede">{T_["lede"]}</p>
+    <p class="cr-meta">{T_["count"].format(n=n)}. {T_["studios"]}: {K.CREDITS_STUDIOS}</p>
+  </div>
+  <div class="cr-cols">{"".join(groups)}</div>
+  <p class="cat-note">{T_["link_note"]}</p>
+</div></div>'''
 
 
 def home_picks(x):
@@ -1191,7 +1230,7 @@ STUDIO_CONFIG = '''/* ==========================================================
    ============================================================ */
 window.STUDIO = {
   email: "hermeticpathsoundstudio@gmail.com",
-  piva:  ""    // Partita IVA / MwSt.-Nr., z. B. "IT01234567890"
+  piva:  "IT03362660213"   // Daniel Bovolon; Fußzeile: _quelle/build.py, Liste VAT
 };
 '''
 
@@ -1316,7 +1355,7 @@ def build():
 <body>
 {views}
 <script>
-window.STUDIO = {{ email: "hermeticpathsoundstudio@gmail.com", piva: "" }};
+window.STUDIO = {{ email: "hermeticpathsoundstudio@gmail.com", piva: "IT03362660213" }};
 window.SPEAKERS = [];
 </script>
 <script>

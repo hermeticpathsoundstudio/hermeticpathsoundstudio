@@ -4,5 +4,5 @@
    ============================================================ */
 window.STUDIO = {
   email: "hermeticpathsoundstudio@gmail.com",
-  piva:  ""    // Partita IVA / MwSt.-Nr., z. B. "IT01234567890"
+  piva:  "IT03362660213"   // Daniel Bovolon; Fußzeile: _quelle/build.py, Liste VAT
 };

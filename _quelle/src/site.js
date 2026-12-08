@@ -279,6 +279,15 @@
       var b = r.querySelector(".sleeve");
       b.addEventListener("click", function () { open(r, b); });
     });
+    each("[data-k]", function (a) {
+      a.addEventListener("click", function (e) {
+        var t = cat.querySelector('.rec[data-slug="' + a.getAttribute("data-k") + '"]');
+        if (!t) return;
+        e.preventDefault();
+        if (t.hidden) { each("[data-f-cat=all],[data-f-who=all]", function (b) { b.click(); }, cat); }
+        open(t, a);
+      });
+    }, cat);
     if (site && /^#k-/.test(location.hash)) {
       var t = cat.querySelector('.rec[data-slug="' + location.hash.slice(3).replace(/[^a-z0-9-]/g, "") + '"]');
       if (t) open(t, t.querySelector(".sleeve"));

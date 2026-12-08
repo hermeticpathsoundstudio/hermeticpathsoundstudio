@@ -27,8 +27,10 @@ Struttura
   _quelle/            sorgente (testi e stile); GitHub Pages non la pubblica
 
 Email e Partita IVA
-  Sono in studio-config.js (email: hermeticpathsoundstudio@gmail.com).
-  Compila anche la Partita IVA: appare automaticamente nel footer di tutte le pagine.
+  L'email è in studio-config.js (hermeticpathsoundstudio@gmail.com).
+  Le partite IVA nel footer di tutte le pagine sono in _quelle/build.py, lista VAT
+  (ora: Daniel Bovolon, IT03362660213). Per Aaron va inserita solo una USt-IdNr. (DE + 9 cifre),
+  mai la Steuernummer.
 
 Aggiungere uno speaker
   a) Foto  -> speakers/foto/nome-cognome.jpg  (verticale 4:5, circa 800x1000 px)
@@ -39,6 +41,7 @@ Aggiungere uno speaker
 
 Catalogo
   Tutti i lavori (testi IT/DE/EN, ruoli, regia, festival, link) sono in _quelle/katalog.py.
+  La filmografia di Aaron sotto le copertine è nella lista CREDITS, nello stesso file.
   Per dare a un lavoro una vera immagine (fotogramma o locandina, con il permesso della produzione):
   salvala quadrata come _quelle/assets_in/img/katalog/<slug>.jpg e rigenera il sito.
   Senza immagine il sito disegna una copertina tipografica.
@@ -56,12 +59,13 @@ Modificare i testi
 DEUTSCH
 -------
 
-E-Mail und Partita IVA
-  Stehen in studio-config.js (E-Mail ist eingetragen). Partita IVA noch ergänzen;
-  sie erscheint dann in der Fußzeile aller Seiten.
+E-Mail und Steuernummern
+  E-Mail steht in studio-config.js. Die Steuernummern in der Fußzeile stehen in
+  _quelle/build.py, Liste VAT (Daniel: P. IVA IT03362660213). Für Aaron nur eine
+  USt-IdNr. (DE + 9 Ziffern) eintragen, nie die Steuernummer.
 
 Katalog
-  Alle Arbeiten stehen in _quelle/katalog.py. Ein echtes Bild (Standbild oder Plakat, mit
+  Alle Arbeiten stehen in _quelle/katalog.py, Aarons Filmografie in der Liste CREDITS. Ein echtes Bild (Standbild oder Plakat, mit
   Erlaubnis der Produktion) quadratisch als _quelle/assets_in/img/katalog/<slug>.jpg ablegen
   und neu bauen; ohne Bild entsteht ein typografisches Cover.
 

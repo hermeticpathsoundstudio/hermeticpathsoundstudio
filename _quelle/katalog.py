@@ -525,3 +525,53 @@ ORDER = ["la-grazia", "tshegl", "fest", "detektiv-conan-film-28", "threading-pas
          "subzero", "anomalia"]
 
 FAN = ["klingenthal", "tshegl", "anything-that-moves", "fest", "la-grazia"]
+
+# ---------------------------------------------------------------- Aaron: Filmografie (Liste von Aaron, 08.12.2026)
+# Titel mit Karte im Katalog verlinken auf diese (slug). Noch offen und deshalb nicht veröffentlicht:
+# "The Mastermind" (Museum Mastermind?), Dokumentarfilm über Donald Trump, BTWAU, Q.Q, NovoC.,
+# S961, S633, S966, MONDE_25_SY_06, UUA_25_SY_15, Elsa.
+CREDITS_TEXT = dict(
+    de=dict(h="Aaron Giaier – Filmografie",
+            lede="Dialogschnitt, Feinschnitt und Takung für deutsche Fassungen: Kino, Streaming, Serien und Anime "
+                 "aus Aarons Jahren in Berliner Synchronstudios, bevor wir Hermetic Path gegründet haben.",
+            studios="Studios", count="{n} Titel", link_note="Unterstrichene Titel haben eine eigene Karte im Katalog."),
+    it=dict(h="Aaron Giaier – Filmografia",
+            lede="Montaggio dei dialoghi, Feinschnitt e Takung per le versioni tedesche: cinema, streaming, serie e anime "
+                 "dagli anni di Aaron negli studi di doppiaggio di Berlino, prima di fondare Hermetic Path.",
+            studios="Studi", count="{n} titoli", link_note="I titoli sottolineati hanno una scheda nel catalogo."),
+    en=dict(h="Aaron Giaier – Filmography",
+            lede="Dialogue editing, fine editing (Feinschnitt) and timecode segmentation (Takung) for German versions: "
+                 "cinema, streaming, series and anime from Aaron's years in Berlin dubbing studios, before we founded Hermetic Path.",
+            studios="Studios", count="{n} titles", link_note="Underlined titles have their own card in the catalogue."),
+)
+CREDITS_STUDIOS = "TV Synchron, Oxygen Sound Studio, VSI Group, K13, RRP Media"
+CREDITS = [
+    (T("Kinofilme", "Film per il cinema", "Theatrical feature films"), [
+        "A Long Winter", ("Bring Her Back", "bring-her-back"), "Cat & Dog", "Chopin, Chopin!", "Four Mothers",
+        "Gloria!", ("La Grazia", "la-grazia"), "Strange Darling", ("Tarot", "tarot"), "The Secret Agent",
+        "Transamazonia", "Werewolves", "Wild Diamond",
+        "Zari & der fliegende Asylbewerber Heinz-Bodo von Grüneberg"]),
+    (T("Internationale Serien", "Serie internazionali", "International TV series"), [
+        "Back to 15", "Barry", ("Donde hubo fuego (High Heat)", "gluehendes-feuer"), "Etty", "Fauda",
+        "Fantasy Island", "Firefly Lane", "Gossip Girl", "Klangor", "Merlí", "Never Have I Ever", "Saving Hope",
+        "The Fabulous", "The Power", "Zero"]),
+    (T("Anime-Serien", "Serie anime", "Anime series"), [
+        "Alya Sometimes Hides Her Feelings in Russian", "Black Clover", "Dandadan", "Dead Mount Death Play",
+        "Demon Slayer: Kimetsu no Yaiba", ("Detective Conan", "detektiv-conan"),
+        "Don’t Toy with Me, Miss Nagatoro", "Dr. Stone", "Fire Force", "Gamera: Rebirth", "Ghost in the Shell",
+        "Gods’ Games We Play", "Golden Kamuy", "Haikyu!!", "Jujutsu Kaisen", "Lupin III",
+        "Magia Record: Puella Magi Madoka Magica Side Story", "Metallic Rouge", "Oshi no Ko", "Re:Monster",
+        "Re:Zero – Starting Life in Another World", "The Dangers in My Heart",
+        "The Demon Sword Master of Excalibur Academy", "The Rising of the Shield Hero",
+        "The Weakest Tamer Began a Journey to Pick Up Trash", "Tiger & Bunny", "Uncle from Another World",
+        "Undead Unluck", "Why Raeliana Ended Up at the Duke’s Mansion"]),
+    (T("Anime-Kinofilme", "Film anime", "Anime feature films"), [
+        "Blue Lock: The Movie – Episode Nagi", "Detective Conan: The Million-dollar Pentagram",
+        ("Detective Conan: One-eyed Flashback", "detektiv-conan-film-28")]),
+    (T("Streaming-Filme", "Film per lo streaming", "Streaming feature films"), [
+        "Beauty", "Boston Strangler", "Eres tú (Love at First Kiss)", "Inheritance", "Mixed by Erry",
+        "Night at the Kindergarten"]),
+    (T("Internationale Animation", "Animazione internazionale", "International animation"), [
+        "Angry Birds", "Beavis and Butt-Head", "Big Mouth", "Big Tree City", "Booba", "Princess Power", "Sharkdog"]),
+    (T("Digitale Unterhaltung", "Intrattenimento digitale", "Digital entertainment"), ["MrBeast"]),
+]
