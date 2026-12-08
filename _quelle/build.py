@@ -329,7 +329,7 @@ C["en"] = dict(
 
 FESTIVALS_DANIEL = ["Sweden Film Awards", "Luleå International Film Festival", "Atlanta Documentary Film Festival",
                     "Filmfestival Münster", "99Fire Films", "Clones Film Festival"]
-STUDIOS_AARON = ["VSI Berlin", "Iyuno-SDI", "Oxygen Sound Studio", "K13 Studios", "TV Synchron", "RRP Media", "GLS München"]
+STUDIOS_AARON = ["VSI Berlin", "Iyuno-SDI", "Oxygen Sound Studio", "K13 Studios", "TV Synchron", "RRP Media", "Speak Easy Berlin", "GLS München"]
 PLATFORMS_AARON = ["Netflix", "Prime Video", "Disney+", "Crunchyroll", "Sony Pictures", "MUBI"]
 
 
@@ -588,7 +588,6 @@ def footer(x):
     <div><p class="foot-title">{f["pages"]}</p><ul class="foot-list">{pages}</ul></div>
     <div><p class="foot-title">{f["contact"]}</p><ul class="foot-list">
       <li><a href="{x.u("contact")}" data-email data-email-text>{c["contact"]["email"]}</a></li>
-      {"".join("<li>%s</li>" % l for l in phone_links())}
       <li><a href="{DANIEL_WEB}" rel="me">danielbovolon.com</a></li>
       <li>{f["addr"]}</li>
       <li>{c["contact"]["langs_v"]}</li>
@@ -792,9 +791,6 @@ def page_contact(x):
   <p class="contact-cta">{touch(x.u("contact"), k["btn"], "", " data-mailto")}</p>
   <a class="mail unset" href="{x.u("contact")}" data-email data-email-text></a>
   <div class="contact-row">
-    {"".join('<div><p class="label">%s</p><p><a href="tel:%s">%s</a></p></div>' % (name, tel, shown) for name, shown, tel in PHONES)}
-  </div>
-  <div class="contact-row">
     <div><p class="label">{k["where"]}</p><p>{k["addr"]}</p></div>
     <div><p class="label">{k["langs"]}</p><p>{k["langs_v"]}</p></div>
   </div>
@@ -815,7 +811,7 @@ TONES = {  # Grund, Schrift, Signal
 WHO_NAME = {"daniel": "Daniel Bovolon", "aaron": "Aaron Giaier"}
 
 # Telefon und Website (sichtbar in Fußzeile und Kontaktseite). Die Straßenadresse bleibt bewusst unveröffentlicht.
-PHONES = [("Daniel", "+39 333 847 7443", "+393338477443")]
+PHONES = []  # keine Telefonnummer auf der Website (Wunsch von Daniel, 08.12.2026)
 DANIEL_WEB = "https://danielbovolon.com"
 OG_IMAGE = "/img/og-hermetic-path.png"
 
@@ -1150,15 +1146,15 @@ def site_page(lang, page):
             "alternateName": ["Hermetic Path", "Hermetic Path Studio"],
             "url": BASE_URL + "/", "description": desc, "knowsLanguage": ["it", "de", "en"],
             "logo": BASE_URL + "/icon-512.png", "image": BASE_URL + OG_IMAGE,
-            "email": "hermeticpathsoundstudio@gmail.com", "telephone": PHONES[0][1],
-            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "name": n, "telephone": t,
-                              "availableLanguage": ["Italian", "German", "English"]} for n, t, _ in PHONES],
+            "email": "hermeticpathsoundstudio@gmail.com",
+            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": "hermeticpathsoundstudio@gmail.com",
+                              "availableLanguage": ["Italian", "German", "English"]}],
             "areaServed": [{"@type": "AdministrativeArea", "name": "Südtirol / Alto Adige"}, {"@type": "Country", "name": "Italia"},
                            {"@type": "Country", "name": "Deutschland"}, {"@type": "Country", "name": "Österreich"}, {"@type": "Country", "name": "Schweiz"}],
             "serviceType": ["Audio-Postproduktion", "Post-produzione audio", "Audio post-production", "ADR", "Sprachaufnahmen",
-                            "Registrazione voci", "Voice recording", "Sounddesign", "Mischung", "Mixing", "Mastering", "Musikproduktion", "Produzione musicale"],
+                            "Registrazione voci", "Voice recording", "Sounddesign", "Mischung", "Mixing", "Musikproduktion", "Produzione musicale"],
             "address": {"@type": "PostalAddress", "addressLocality": "Bolzano", "postalCode": "39100", "addressRegion": "BZ", "addressCountry": "IT"},
-            "founder": [{"@type": "Person", "name": "Daniel Bovolon", "url": DANIEL_WEB, "telephone": PHONES[0][1],
+            "founder": [{"@type": "Person", "name": "Daniel Bovolon", "url": DANIEL_WEB,
                          "jobTitle": "Sound Engineer, Sound Designer",
                          "sameAs": [DANIEL_WEB, "https://www.instagram.com/danielbovolon.audio", "https://www.linkedin.com/in/daniel-bovolon-236628415",
                                     "https://soundbetter.com/profiles/728139-daniel-bovolon", "https://soundcloud.com/mudral_music", "https://danielbovolon.bandcamp.com"]},

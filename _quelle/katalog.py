@@ -548,7 +548,7 @@ CREDITS_TEXT = dict(
                  "cinema, streaming, series and anime from Aaron's years in Berlin dubbing studios, before we founded Hermetic Path.",
             studios="Studios", count="{n} titles", link_note="Linked titles go to their page on IMDb."),
 )
-CREDITS_STUDIOS = "TV Synchron, Oxygen Sound Studio, VSI Group, K13, RRP Media"
+CREDITS_STUDIOS = "TV Synchron, Oxygen Sound Studio, VSI Group, Iyuno-SDI, K13, RRP Media, Speak Easy Berlin, GLS München"
 CREDITS = [
     (T("Kinofilme", "Film per il cinema", "Theatrical feature films"), [
         "A Long Winter", "Bring Her Back", "Cat & Dog", "Chopin, Chopin!", "Four Mothers",
