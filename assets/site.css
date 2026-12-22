@@ -1,30 +1,41 @@
 /* Hermetic Path Sound Studio — Designsystem
-   Warmes Schwarz, Papierweiß, Steingrau. Smaragd nur als Akzent.
+   Warm: Moosgrün, Holz, Pergament, Messing (seit Dez. 2026).
    Die Schrift ist selbst gehostet (keine Anfragen an Dritte). */
 
-@font-face{font-family:"Cormorant";font-style:normal;font-weight:300 700;font-stretch:100%;font-display:swap;src:url(fonts/cormorant-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"Cormorant";font-style:italic;font-weight:300 700;font-stretch:100%;font-display:swap;src:url(fonts/cormorant-latin-wght-italic.woff2) format("woff2")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(fonts/fraunces-latin-soft-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(fonts/fraunces-latin-soft-italic.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(fonts/newsreader-latin-wght-italic.woff2) format("woff2")}
 
 :root{
-  --ink:#141311;
-  --coal:#1e1c19;
-  --line-dark:#36322d;
-  --paper:#f4f1eb;
-  --white:#ffffff;
-  --stone-700:#5b5750;
-  --stone-500:#8d887e;
-  --stone-400:#a8a399;
-  --stone-300:#cfcabf;
-  --stone-200:#e3dfd6;
-  --em:#1d6a4f;          /* Smaragd auf hellem Grund */
-  --em-bright:#3f9b77;   /* Smaragd auf dunklem Grund */
+  /* Warmes Design (Dez. 2026): Lampenlicht in einem alten Raum der Altstadt.
+     Moosgrün und dunkles Holz für die dunklen Flächen, Pergament für die hellen,
+     Messing und Bernstein als Akzent. Das Rot bleibt dem Logo vorbehalten. */
+  --night:#1b241f;       /* dunkles Moosgrün: Grund der dunklen Flächen */
+  --moss:#223029;
+  --wood:#2a2019;        /* dunkles Holz */
+  --oxblood:#4a1d18;
+  --ink:#2a2018;         /* Schrift auf hellem Grund: warmes Braunschwarz */
+  --coal:#2a2019;
+  --line-dark:#3c463d;
+  --paper:#f2e8d5;       /* Pergament */
+  --linen:#f8f0e1;
+  --white:#fdf6e9;
+  --stone-700:#6b5c4b;
+  --stone-500:#97866f;
+  --stone-400:#b3a287;
+  --stone-300:#d4c5aa;
+  --stone-200:#e7d9be;
+  --em:#8a5717;          /* Messing auf hellem Grund */
+  --em-bright:#e0ad62;   /* Bernstein auf dunklem Grund */
   --red:#c83939;         /* Rot aus dem Logo („Sound Studio“) */
-  --font:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --serif:"Cormorant","Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --glow:rgba(232,176,98,.17);
+  --font:"Newsreader",Georgia,"Times New Roman",serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --wrap:1240px;
   --gut:clamp(20px,4vw,56px);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
+  --grain-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -351,7 +362,7 @@ p{text-wrap:pretty}
 .tone-ink{--label:#3f9b77}.tone-coal{--label:#c83939}.tone-emerald{--label:#9ccfb5}
 .tone-oxblood{--label:#e3887d}.tone-stone{--label:#a8322f}.tone-paper{--label:#1d6a4f}
 .sleeve{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-.sleeve .cover{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:hidden;background:#24211d;box-shadow:0 22px 40px -22px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.05);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sleeve .cover{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:hidden;background:var(--wood);box-shadow:0 22px 40px -22px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.05);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .sleeve .cover img,.sleeve .cover svg{display:block;width:100%;height:100%;object-fit:cover}
 .sleeve .cover::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.16;mix-blend-mode:overlay;pointer-events:none}
 .disc{position:absolute;z-index:0;top:3%;left:3%;width:94%;height:94%;border-radius:50%;
@@ -396,7 +407,7 @@ html.dlg-lock{overflow:hidden}
 .d-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:clamp(28px,3.4vw,40px)}
 .d-links a{color:var(--em-bright);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.24em}
 .d-links a:hover{color:var(--white)}
-.dlg-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:14px var(--gut);background:linear-gradient(rgba(20,19,17,.96) 60%,rgba(20,19,17,0))}
+.dlg-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:14px var(--gut);background:linear-gradient(rgba(27,36,31,.96) 60%,rgba(27,36,31,0))}
 .dlg-bar button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-dark);border-radius:50%;background:none;color:var(--paper);cursor:pointer;transition:border-color .2s,color .2s}
 .dlg-bar button:hover{border-color:var(--stone-400);color:var(--white)}
 .dlg-bar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -419,7 +430,7 @@ html.dlg-lock{overflow:hidden}
 .cat-head{position:relative}
 .cat-head .wrap{position:relative;z-index:1}
 .cat-fan{position:absolute;right:max(var(--gut),calc((100% - var(--wrap)) / 2));top:calc(50% - 40px);transform:translateY(-50%);width:min(40vw,520px);aspect-ratio:1.25/1;pointer-events:none}
-.fan-i{position:absolute;width:56%;aspect-ratio:1/1;box-shadow:0 30px 50px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.05);overflow:hidden;background:#24211d}
+.fan-i{position:absolute;width:56%;aspect-ratio:1/1;box-shadow:0 30px 50px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.05);overflow:hidden;background:var(--wood)}
 .fan-i img,.fan-i svg{display:block;width:100%;height:100%;object-fit:cover}
 .fan-i:nth-child(1){left:0;top:16%;transform:rotate(-7deg)}
 .fan-i:nth-child(2){left:11%;top:8%;transform:rotate(-3.5deg)}
@@ -470,3 +481,55 @@ html.dlg-lock{overflow:hidden}
 .cr-g a.ext:hover{color:var(--white);text-decoration-color:var(--stone-400);text-decoration-thickness:1px}
 .foot-vat > span:not(.sep){white-space:nowrap}
 @media (max-width:760px){.foot-vat{display:flex;flex-direction:column;gap:2px}.foot-vat .sep{display:none}}
+
+
+/* =====================================================================
+   Warmes Design (Dez. 2026) — Lampenlicht, Holz, Pergament
+   ===================================================================== */
+body{font-size:18px;line-height:1.62;background-color:var(--paper);background-image:var(--grain-dark);font-optical-sizing:auto}
+.h1,.h2,.h3,.big,.closing h2,.mus-name,.cr-g h3,.mail,.person-name,.index .big{font-variation-settings:"SOFT" 100,"WONK" 0}
+.h1,.h2,.h3,.big{font-weight:380;letter-spacing:-.012em}
+.h1{font-size:clamp(2.8rem,7.8vw,7rem);line-height:.98;letter-spacing:-.02em}
+.h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1}
+.lede{font-size:clamp(1.22rem,1.7vw,1.5rem);line-height:1.45}
+.closing h2{font-weight:350;font-size:clamp(2.4rem,6.2vw,5.6rem);line-height:1}
+
+/* Dunkle Flächen: Moosgrün, von oben fällt Lampenlicht */
+.dark{background-color:var(--night);background-image:radial-gradient(ellipse 70% 55% at 50% -8%,var(--glow),transparent 72%)}
+.dark.picks,.dark.music,.dark.cat{background-color:var(--wood);background-image:radial-gradient(ellipse 60% 50% at 18% 0%,rgba(232,176,98,.13),transparent 70%)}
+.dark.langs-band{background-color:var(--oxblood);background-image:radial-gradient(ellipse 65% 60% at 50% 0%,rgba(240,170,110,.16),transparent 72%)}
+.hero.dark,.page-head.dark{background-image:
+    radial-gradient(ellipse 46% 42% at 50% 30%,rgba(236,180,100,.2),transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 110%,rgba(0,0,0,.35),transparent 70%)}
+.section.stone{background-color:#e6d6b8;background-image:var(--grain-dark)}
+
+/* Kopf- und Fußzeile */
+.site-head{background:rgba(27,36,31,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:rgba(224,173,98,.18)}
+.nav a{font-size:1.06rem;font-weight:450;letter-spacing:.005em;color:var(--stone-300)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--white)}
+.site-foot{background:var(--night);background-image:var(--grain)}
+
+/* Lesetext und Links */
+.link{font-weight:600;text-decoration-thickness:1px;text-underline-offset:.26em}
+.index a{border-bottom-color:var(--stone-300)}
+.index .big,.index a > span:first-child{font-weight:360}
+.hero-kicker,.page-head .lede,.hero-lede{color:var(--stone-200)}
+.hero-kicker{font-style:italic;font-size:1.12rem}
+
+/* Bilder: wie gerahmte Fotos an der Wand */
+.portrait{padding:10px;background:var(--linen);border-radius:3px;box-shadow:0 0 0 1px rgba(138,87,23,.45),0 0 0 5px var(--linen),0 0 0 6px rgba(138,87,23,.3),0 24px 44px -22px rgba(42,32,24,.55)}
+.portrait img{border-radius:1px;filter:sepia(.22) saturate(.95) contrast(.98)}
+.dark .portrait{background:#efe3cb;box-shadow:0 0 0 1px rgba(224,173,98,.5),0 0 0 5px #efe3cb,0 0 0 6px rgba(224,173,98,.35),0 24px 44px -20px rgba(0,0,0,.7)}
+.sleeve .cover,.fan-i{border-radius:3px}
+
+/* Kleine Flächen */
+.voice{background:var(--linen);border-radius:4px}
+.filters button,.subnav button{border-radius:999px}
+.btn{border-radius:999px}
+.cat-dlg{background-color:var(--night)}
+.d-links a,.cr-g a{text-decoration-color:var(--em-bright)}
+::selection{background:#e0ad62;color:#2a2018}
+.page-head.dark{background-image:
+    radial-gradient(ellipse 42% 48% at 20% 38%,rgba(236,180,100,.17),transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 115%,rgba(0,0,0,.35),transparent 70%)}
+@media (max-width:480px){.nav{gap:6px}.nav a{font-size:clamp(.78rem,3.7vw,.98rem);letter-spacing:0}}

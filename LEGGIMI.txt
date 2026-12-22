@@ -12,7 +12,7 @@ Struttura
                       (?lang=de / ?lang=en / ?lang=it funziona ancora)
   it/  de/  en/       7 pagine per lingua: Home, Noi, Servizi, Catalogo, Speaker, Studio, Contatti
   img/katalog/        immagini del catalogo (quadrate, circa 1200x1200 px)
-  assets/             foglio di stile, script, caratteri Cormorant e Hanken Grotesk
+  assets/             foglio di stile, script, caratteri Fraunces e Newsreader
                       (ospitati qui, nessuna richiesta a Google)
   img/                foto del team (daniel.jpg, aaron.jpg, verticali 4:5)
   hps-logo-light.svg  logo per sfondo scuro (intestazione, home, footer), vettoriale

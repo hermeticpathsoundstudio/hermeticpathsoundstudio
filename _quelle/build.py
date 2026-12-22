@@ -28,9 +28,11 @@ SLUG = {
     "en": {"home": "index", "about": "about", "services": "services", "catalog": "catalogue", "voices": "voices", "studio": "studio", "contact": "contact"},
 }
 FONTS = [
-    ("Cormorant", "normal", "300 700", "100%", "cormorant/files/cormorant-latin-wght-normal.woff2"),
-    ("Cormorant", "italic", "300 700", "100%", "cormorant/files/cormorant-latin-wght-italic.woff2"),
-    ("Hanken Grotesk", "normal", "100 900", "100%", "hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2"),
+    # Warmes Design (Dez. 2026): Fraunces (weich, Überschriften) und Newsreader (Fließtext), beide SIL OFL
+    ("Fraunces", "normal", "100 900", "100%", "fraunces/files/fraunces-latin-soft-normal.woff2"),
+    ("Fraunces", "italic", "100 900", "100%", "fraunces/files/fraunces-latin-soft-italic.woff2"),
+    ("Newsreader", "normal", "200 800", "100%", "newsreader/files/newsreader-latin-wght-normal.woff2"),
+    ("Newsreader", "italic", "200 800", "100%", "newsreader/files/newsreader-latin-wght-italic.woff2"),
 ]
 
 # ---------------------------------------------------------------- Inhalte
@@ -800,13 +802,13 @@ def page_contact(x):
 
 
 # ---------------------------------------------------------------- Katalog
-TONES = {  # Grund, Schrift, Signal
-    "ink": ("#1c1a17", "#f1ece2", "#3f9b77"),
-    "coal": ("#2b2723", "#f1ece2", "#d0493f"),
-    "emerald": ("#15372c", "#eee8db", "#9ccfb5"),
-    "oxblood": ("#3a1715", "#f3e9e1", "#e3887d"),
-    "stone": ("#d2cbbd", "#161412", "#a8322f"),
-    "paper": ("#eee9df", "#161412", "#1d6a4f"),
+TONES = {  # Grund, Schrift, Signal (warme Palette, Dez. 2026)
+    "ink": ("#1d2620", "#f2e7d2", "#e0ad62"),
+    "coal": ("#2c2119", "#f2e7d2", "#d6604f"),
+    "emerald": ("#26392d", "#efe5cf", "#c4d6a8"),
+    "oxblood": ("#4a1d18", "#f5e8dc", "#eba57c"),
+    "stone": ("#d9c7a6", "#2a2018", "#8f3a2a"),
+    "paper": ("#f1e6d1", "#2a2018", "#8c5a1c"),
 }
 WHO_NAME = {"daniel": "Daniel Bovolon", "aaron": "Aaron Giaier"}
 
@@ -865,18 +867,18 @@ def cover_svg(e, n):
         pts.append("%d %.1f" % (x, y))
     lines = wrap_words(e["title"])
     longest = max(len(l) for l in lines)
-    size = min(84, 510 / (0.47 * max(longest, 5)), 215 / len(lines))
+    size = min(84, 500 / (0.55 * max(longest, 5)), 215 / len(lines))
     y_last = 522
     tspans = "".join('<tspan x="40" y="%.0f">%s</tspan>' % (y_last - (len(lines) - 1 - i) * size, esc(l))
                      for i, l in enumerate(lines))
     who = " / ".join(WHO_NAME[w] for w in whos(e))
     return ('<svg class="gen" viewBox="0 0 600 600" role="img" aria-label="%s">'
             '<rect width="600" height="600" fill="%s"/>'
-            '<text x="40" y="66" fill="%s" opacity=".62" font-family="Hanken Grotesk,sans-serif" font-size="15" letter-spacing="1.2">N° %02d</text>'
-            '<text x="560" y="70" fill="%s" text-anchor="end" font-family="Cormorant,serif" font-size="26">%s</text>'
+            '<text x="40" y="66" fill="%s" opacity=".62" font-family="Newsreader,Georgia,serif" font-size="15" letter-spacing="1.2">N° %02d</text>'
+            '<text x="560" y="70" fill="%s" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="26">%s</text>'
             '<path d="M%s" fill="none" stroke="%s" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>'
-            '<text fill="%s" font-family="Cormorant,serif" font-style="italic" font-size="%.0f" letter-spacing="-.5">%s</text>'
-            '<text x="40" y="566" fill="%s" opacity=".62" font-family="Hanken Grotesk,sans-serif" font-size="15" letter-spacing=".3">%s</text>'
+            '<text fill="%s" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="%.0f" letter-spacing="-.5">%s</text>'
+            '<text x="40" y="566" fill="%s" opacity=".62" font-family="Newsreader,Georgia,serif" font-size="15" letter-spacing=".3">%s</text>'
             '</svg>') % (esc(e["title"]), bg, fg, n, fg, esc(e["year"]), " L".join(pts), ac, fg, size, tspans, fg, esc(who))
 
 
@@ -1181,14 +1183,14 @@ def site_page(lang, page):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hermetic Path Sound Studio, Bolzano · Bozen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141311">
+<meta name="theme-color" content="#1b241f">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../assets/fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 {ld}</head>
 <body>
@@ -1213,7 +1215,7 @@ ROOT_INDEX = '''<!DOCTYPE html>
 <link rel="alternate" hreflang="de" href="%(base)s/de/">
 <link rel="alternate" hreflang="en" href="%(base)s/en/">
 <link rel="alternate" hreflang="x-default" href="%(base)s/it/">
-<meta name="theme-color" content="#141311">
+<meta name="theme-color" content="#1b241f">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
@@ -1228,9 +1230,9 @@ ROOT_INDEX = '''<!DOCTYPE html>
 })();
 </script>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141311;color:#f4f1eb;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b241f;color:#f2e7d2;font-family:Georgia,"Times New Roman",serif;text-align:center}
 h1{font-weight:600;letter-spacing:-.03em;font-size:clamp(2rem,6vw,3.5rem);margin:0 0 24px}
-a{color:#22b282;margin:0 12px;font-size:1.2rem}
+a{color:#e0ad62;margin:0 12px;font-size:1.2rem}
 </style>
 </head>
 <body>
